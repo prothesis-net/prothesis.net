@@ -6,6 +6,6 @@
 today=$(LC_ALL=C date '+%B %-d, %Y')
 for f in dovespath/privacy.html dovespath/terms.html; do
   git diff --cached --name-only | grep -qx "$f" || continue
-  perl -0pi -e "s/<i>Effective [^.<,]*([.,])/<i>Effective $today\$1/" "$f" || exit 1
+  perl -0pi -e "s/<i>Effective [A-Z][a-z]+ [0-9]{1,2}, [0-9]{4}/<i>Effective $today/" "$f" || exit 1
   git add "$f"
 done
