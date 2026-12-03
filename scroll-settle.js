@@ -267,13 +267,8 @@
     if (mqRM.matches) { stop(); window.scrollTo(0, t); return; }
     glide(window.scrollY, t, deadZones(L));
   }
-  // "Back to the top" (phones, home and Dove’s Path pages): shown once the first screen is passed; glides to the first chapter.
-  var topBtn = document.querySelector('.dp-totop'), topRaf = 0;
-  function topShow() { topRaf = 0; if (topBtn) topBtn.classList.toggle('is-on', window.scrollY > vh() * 0.9); }
-  if (topBtn) { window.addEventListener('scroll', function () { if (!topRaf) topRaf = requestAnimationFrame(topShow); }, { passive: true }); topShow(); }
-  [].forEach.call(document.querySelectorAll('[data-top]'), function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); if (lanes() === null) window.scrollTo({ top: 0, behavior: 'smooth' }); else toChapter(0); });
-  });
+  // "Back to the top" (totop.js) glides here: to the first chapter. False when the glide is off, so totop.js scrolls itself.
+  window.settleToTop = function () { if (lanes() === null) return false; toChapter(0); return true; };
   // Where the page rests in each chapter (the place a click goes), for mapping the scroll onto the arc.
   function restOf(i) { var out = []; chapterStops(chapters[i], out); return Math.max(0, Math.min(maxY(), Math.min.apply(null, out))); }
 
