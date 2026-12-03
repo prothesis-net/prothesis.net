@@ -46,10 +46,17 @@
 .dp .story-link:hover .chev{transform:translateX(-5px)}
 .dp .story-link{display:inline-block;margin-top:34px;font-size:clamp(20px,2.4vw,28px);font-weight:700;color:var(--slate);text-decoration:none}
 .dp .story-link:hover{color:#a98a2f}
-/* Phones only: a way back up from the last screen; desktop has the arc at the right edge (Albert, 2026-12-03). */
-.dp .dp-totop{text-align:center;margin:0}.dp .dp-totop .story-link{margin-top:28px}
-.dp .dp-totop .story-link:hover .chev{transform:translateY(-4px)}
-@media(min-width:1024px){.dp .dp-totop{display:none}}
+/* Phones only: a glass button in the bottom-right corner, an arrow up to a line, back to the top. It shows once the
+   first screen is passed. Desktop has the arc at the right edge (Albert, 2026-12-03). */
+.dp-totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;color:var(--slate);text-decoration:none;
+  background:rgba(246,242,233,.55);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.6);box-shadow:0 6px 18px rgba(16,27,35,.18),inset 0 1px 0 rgba(255,255,255,.7);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+.dp-totop.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .3s ease,visibility 0s}
+.dp-totop svg{width:22px;height:22px}
+@media(min-width:1024px){.dp-totop{display:none}}
+@media(prefers-reduced-motion:reduce){.dp-totop,.dp-totop.is-on{transition:none}}
 .dp .intro{max-width:680px;margin:72px auto 0;text-align:center}
 .dp .intro h2,.dp .keeps h2,.dp .beta h2{font-size:26px;margin-bottom:16px}
 .dp .row{display:grid;grid-template-columns:1fr 260px;gap:56px;align-items:center;margin:88px auto 0;max-width:820px}
@@ -263,13 +270,18 @@
     </form>
     <p class="small">We’ll only write to you about this phone app. Unsubscribe any time. For ages 13 &amp;&nbsp;up.</p>
   </section>
-  <p class="dp-totop"><a class="story-link" href="#" data-top><span class="chev" aria-hidden="true">↑</span> Back to the top</a></p>
 
 </main>
 <footer>
   <p><span style="white-space:nowrap">Prothesis LLC</span> – <span style="white-space:nowrap">Greater Chicago area, Illinois</span> – <span style="white-space:nowrap"><a href="mailto:contact@prothesis.net">contact@prothesis.net</a></span> – <span style="white-space:nowrap"><a href="/about">About</a></span> – <span style="white-space:nowrap">© 2026 Prothesis LLC</span> – <span style="white-space:nowrap"><a href="/privacy">Privacy</a></span> – <span style="white-space:nowrap"><a href="mailto:support@dovespath.app">support@dovespath.app</a></span></p>
 </footer>
 </div>
+<a class="dp-totop" href="#" data-top aria-label="Back to the top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14"/><path d="M12 20V9"/><path d="M7 13.5 12 8.5l5 5"/></svg></a>
+<script>
+(function(){var b=document.querySelector('.dp-totop');if(!b)return;var t=0;
+function f(){t=0;b.classList.toggle('is-on',scrollY>innerHeight*.9)}
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});f();})();
+</script>
 <script>
 (function(){var els=document.querySelectorAll('.r');
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
