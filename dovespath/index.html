@@ -78,7 +78,9 @@
 .dp .dp-ch1{min-height:100vh;min-height:100svh}
 .dp .dp-practice{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center}
 .dp .dp-cards{min-height:100vh;min-height:100svh}
-.dp .dp-ch4{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.dp .dp-ch4,.dp .dp-ch-keeps{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+/* What it keeps stands on its own screen; the Beta has its own (Albert, 2026-12-03). */
+.dp .dp-ch-keeps .keeps,.dp .dp-ch4 .beta{margin-top:0}
 @media (min-width:1024px){.dp .dp-horizon.is-lifting path:nth-of-type(3),.dp .dp-horizon.is-lifting .glint{visibility:hidden}}
 .dp .card-btn:focus{outline:none}
 .dp .card-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -228,7 +230,7 @@
     <div class="rm-panel" hidden></div>
   </div>
 </section>
-<div class="dp-ch dp-ch4" data-settle="The Beta">
+<div class="dp-ch dp-ch-keeps" data-settle="What it keeps">
 <main class="page dp-rest">
   <section class="keeps">
     <h2>What it keeps &amp;&nbsp;what it doesn’t</h2>
@@ -236,7 +238,10 @@
     <p>What you write stays on your phone. You can back it up to your own Dropbox, &amp;&nbsp;export it any time.</p>
     <p class="small"><a href="/dovespath/privacy">How Dove’s Path handles your records</a></p>
   </section>
-
+</main>
+</div>
+<div class="dp-ch dp-ch4" data-settle="The Beta">
+<main class="page dp-rest">
   <section class="beta">
     <h2>The Beta</h2>
     <p>Leave your email &amp;&nbsp;we’ll invite you to the Beta when a place opens. </p>
