@@ -267,7 +267,10 @@
     if (mqRM.matches) { stop(); window.scrollTo(0, t); return; }
     glide(window.scrollY, t, deadZones(L));
   }
-  // "Back to the top" (the Dove’s Path page, phones): glide to the first chapter instead of jumping.
+  // "Back to the top" (phones, home and Dove’s Path pages): shown once the first screen is passed; glides to the first chapter.
+  var topBtn = document.querySelector('.dp-totop'), topRaf = 0;
+  function topShow() { topRaf = 0; if (topBtn) topBtn.classList.toggle('is-on', window.scrollY > vh() * 0.9); }
+  if (topBtn) { window.addEventListener('scroll', function () { if (!topRaf) topRaf = requestAnimationFrame(topShow); }, { passive: true }); topShow(); }
   [].forEach.call(document.querySelectorAll('[data-top]'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); if (lanes() === null) window.scrollTo({ top: 0, behavior: 'smooth' }); else toChapter(0); });
   });

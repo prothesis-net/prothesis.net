@@ -427,3 +427,16 @@ footer a { color: inherit; }
 .policy .page ul { margin: 1em 0 0 1.2em; }
 .policy .page li + li { margin-top: .6em; }
 .policy .page ul + p, .policy .page p + ul { margin-top: 1em; }
+
+/* Phones only: a glass button in the bottom-right corner, an arrow up to a line, back to the top. It shows once the
+   first screen is passed. Desktop has the arc at the right edge (Albert, 2026-12-03; on the home page too). Hidden while a card flow is open, like the arc. */
+.dp-totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;color:var(--slate);text-decoration:none;
+  background:rgba(246,242,233,.55);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.6);box-shadow:0 6px 18px rgba(16,27,35,.18),inset 0 1px 0 rgba(255,255,255,.7);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+.dp-totop.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .3s ease,visibility 0s}
+.dp-totop svg{width:22px;height:22px}
+@media(min-width:1024px){.dp-totop{display:none}}
+@media(prefers-reduced-motion:reduce){.dp-totop,.dp-totop.is-on{transition:none}}
+html:has(.cards-wrap.is-stage) .dp-totop{opacity:0;visibility:hidden}
