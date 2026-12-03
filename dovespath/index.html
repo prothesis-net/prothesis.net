@@ -97,7 +97,8 @@
 .dp .held{margin:96px auto 0;max-width:680px;padding:18px 20px;border:2px dashed #b08a34;border-radius:8px;font-size:16px;color:var(--earth);text-align:center}
 .dp .mockflag{position:fixed;top:10px;right:10px;z-index:9;background:#b08a34;color:#fff;font:700 13px/1 system-ui;padding:6px 10px;border-radius:4px}
 /* On a phone the icon and wordmark are a third smaller, so the first lines clear the browser's bottom bar (Albert, 2026-12-03). */
-@media(max-width:720px){.dp .dp-icon{width:140px;height:140px;border-radius:31px;margin-bottom:16px}.dp .dp-wordmark{margin-bottom:52px}.dp .dp-wordmark img{width:min(294px,54vw)}}
+.dp .dp-br{display:none}
+@media(max-width:720px){.dp .dp-br{display:inline}.dp .dp-icon{width:140px;height:140px;border-radius:31px;margin-bottom:16px}.dp .dp-wordmark{margin-bottom:52px}.dp .dp-wordmark img{width:min(294px,54vw)}}
 @media(max-width:720px){.dp .row,.dp .row:nth-of-type(even){grid-template-columns:1fr;gap:28px}.dp .row:nth-of-type(even) .txt{order:0}.dp .phone{max-width:240px;margin:0 auto}}
 </style>
 </head>
@@ -138,7 +139,7 @@
     <h1 class="r s1 dp-wordmark"><img src="/assets/img/app/doves-path-wordmark.svg" alt="Dove’s Path" width="1849" height="243"><span class="tm" aria-label="trademark">™</span></h1>
     <p class="dp-lines">
       <span class="r s2">Hear God in <em>His Word</em>.</span>
-      <span class="r s3">Hold on to what <em>He speaks to you</em>.</span>
+      <span class="r s3">Hold on to what <em>He speaks<br class="dp-br"> to you</em>.</span>
       <span class="r s4">In your life &amp;&nbsp;in your work.</span>
     </p>
     <a class="story-link r s4" href="/#our-first-app"><span class="chev" aria-hidden="true">«</span> Back to the story <span class="chev" aria-hidden="true">«</span></a>
