@@ -96,6 +96,8 @@
 .dp .beta .small{color:var(--sea)}
 .dp .held{margin:96px auto 0;max-width:680px;padding:18px 20px;border:2px dashed #b08a34;border-radius:8px;font-size:16px;color:var(--earth);text-align:center}
 .dp .mockflag{position:fixed;top:10px;right:10px;z-index:9;background:#b08a34;color:#fff;font:700 13px/1 system-ui;padding:6px 10px;border-radius:4px}
+/* On a phone the icon and wordmark are a third smaller, so the first lines clear the browser's bottom bar (Albert, 2026-12-03). */
+@media(max-width:720px){.dp .dp-icon{width:140px;height:140px;border-radius:31px;margin-bottom:16px}.dp .dp-wordmark{margin-bottom:52px}.dp .dp-wordmark img{width:min(294px,54vw)}}
 @media(max-width:720px){.dp .row,.dp .row:nth-of-type(even){grid-template-columns:1fr;gap:28px}.dp .row:nth-of-type(even) .txt{order:0}.dp .phone{max-width:240px;margin:0 auto}}
 </style>
 </head>
