@@ -27,9 +27,11 @@
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 /* The horizon: navy sky above the gold arc, the linen page rising under it. */
 .dp .band { background: linear-gradient(var(--navy), var(--navy)) top / 100% calc(100% - 219px) no-repeat; padding-bottom: 176px; }
-.dp .band .dp-sky, .dp .band .firmament { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 220px; min-height: 0; pointer-events: none; }
+.dp .band .dp-sky, .dp .band .firmament, .dp .band .firmament-glint { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 220px; min-height: 0; pointer-events: none; }
 .dp .band .dp-sky { z-index: 0; }
-.dp .band .firmament { z-index: 1; view-transition-name: dp-arc; }
+.dp .band .firmament { z-index: 1; view-transition-name: dp-arc; transform: translateZ(0); }
+/* The glint moves in its own SVG with no blur in it, so Safari never redraws the blurred arc (2026-12-03). */
+.dp .band .firmament-glint { z-index: 1; }
 .dp .band .inner { position: relative; z-index: 2; }
 .dp .glint { transform-origin: 800px 3350px; animation: dp-glint 22s linear -7s infinite; }
 @keyframes dp-glint { from { transform: rotate(-11deg); } to { transform: rotate(11deg); } }
@@ -116,6 +118,13 @@
     <defs>
       <filter id="fg-halo" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
       <filter id="fg-glow" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    </defs>
+    <path d="M 0 200 A 3250 3250 0 0 1 1600 200" fill="none" stroke="#e8d59a" stroke-width="18" stroke-opacity=".2" filter="url(#fg-halo)"/>
+    <path d="M 0 200 A 3250 3250 0 0 1 1600 200" fill="none" stroke="#d6ba6b" stroke-width="4" stroke-opacity=".7" filter="url(#fg-glow)"/>
+    <path d="M 0 200 A 3250 3250 0 0 1 1600 200" fill="none" stroke="#b08a34" stroke-width="1.5"/>
+  </svg>
+  <svg class="firmament-glint" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
       <linearGradient id="fg-glint" gradientUnits="userSpaceOnUse" x1="700" y1="0" x2="900" y2="0">
         <stop offset="0" stop-color="#f2cc52" stop-opacity="0"/>
         <stop offset=".28" stop-color="#f2cc52" stop-opacity=".5"/>
@@ -124,9 +133,6 @@
         <stop offset="1" stop-color="#f2cc52" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <path d="M 0 200 A 3250 3250 0 0 1 1600 200" fill="none" stroke="#e8d59a" stroke-width="18" stroke-opacity=".2" filter="url(#fg-halo)"/>
-    <path d="M 0 200 A 3250 3250 0 0 1 1600 200" fill="none" stroke="#d6ba6b" stroke-width="4" stroke-opacity=".7" filter="url(#fg-glow)"/>
-    <path d="M 0 200 A 3250 3250 0 0 1 1600 200" fill="none" stroke="#b08a34" stroke-width="1.5"/>
     <g class="glint">
       <path d="M 700 101.54 A 3250 3250 0 0 1 900 101.54" fill="none" stroke="url(#fg-glint)" stroke-width="5" stroke-opacity=".25"/>
       <path d="M 700 101.54 A 3250 3250 0 0 1 900 101.54" fill="none" stroke="url(#fg-glint)" stroke-width="1.8"/>
@@ -260,7 +266,10 @@ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add(
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.1});
 els.forEach(function(e){io.observe(e)});
 // The first screen rises on load, not on scroll: its lowest lines sit inside the observer's bottom margin.
-requestAnimationFrame(function(){[].forEach.call(document.querySelectorAll('.dp-ch1 .r'),function(e){e.classList.add('on');io.unobserve(e)})});})();
+// It waits for the fonts and the icon (at most 1.2 s), so the rise doesn't start while Safari is still laying out (2026-12-03).
+var go=false,rise=function(){if(go)return;go=true;requestAnimationFrame(function(){[].forEach.call(document.querySelectorAll('.dp-ch1 .r'),function(e){e.classList.add('on');io.unobserve(e)})})};
+var icon=document.querySelector('.dp-icon'),waits=[document.fonts?document.fonts.ready:null,icon&&icon.decode?icon.decode().catch(function(){}):null].filter(Boolean);
+Promise.all(waits).then(rise,rise);setTimeout(rise,1200);})();
 </script>
 <script src="/cards.js" defer></script>
 <script src="/screen-dates.js" defer></script>

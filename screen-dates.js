@@ -34,7 +34,9 @@
       weight: 400, size: 26.1, align: 'center', x: 353.5, base: 563.5, color: '#5E6F7A', stroke: 0.1, hiA: 0.35, hiY: 3 }
   };
   var SHOTS = {
-    'morning-01': 'morning', 'day-01': 'ponder', 'day-02': 'ponder',
+    // day-01 and day-02 are left out: the Ponder screen was retaken with a new layout and the old spot no longer fits
+    // (Albert, 2026-12-03). Put them back, refitted, when the screenshots are retaken.
+    'morning-01': 'morning',
     'bible-05': 'held', 'bible-06': 'held', 'bible-07': 'held', 'bible-08': 'held',
     'evening-01': 'recollect', 'evening-02': 'turning', 'evening-03': 'turning', 'evening-04': 'turning', 'evening-05': 'turning'
   };
