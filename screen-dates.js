@@ -19,7 +19,7 @@
     held:  function (d) { return 'held since ' + MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getDate() + ', ' + d.getFullYear(); }
   };
 
-  // Where each date sits (screenshot pixels, 780 × 1688), fitted against the originals: the box to clear, the plain
+  // Where each date sits (screenshot pixels, 780 × 1688 unless noted), fitted against the originals: the box to clear, the plain
   // background strips to its left and right (x from–to, same rows), and how the app set the words.
   var SPOT = {
     morning: { say: 'long', box: [252, 296, 528, 337], L: [200, 240], R: [540, 580],
@@ -28,15 +28,16 @@
       weight: 700, size: 26, align: 'center', x: 389.5, base: 329.5, color: '#5B6D79', stroke: 0, hiA: 0.3, hiY: 3 },
     held: { say: 'held', box: [240, 355, 596, 400], L: [224, 238], R: [600, 650],
       weight: 400, size: 33.9, align: 'left', x: 245.25, base: 390, color: '#596B77', stroke: 0.2, hiA: 0.6, hiY: 2 },
-    recollect: { say: 'short', box: [330, 821, 450, 853], L: [290, 325], R: [455, 490],
-      weight: 400, size: 26, align: 'center', x: 390, base: 847.5, color: '#617280', stroke: 0.1, hiA: 0.5, hiY: 2 },
-    turning: { say: 'short', box: [293, 538, 413, 569], L: [255, 288], R: [418, 450],
-      weight: 400, size: 26.1, align: 'center', x: 353.5, base: 563.5, color: '#5E6F7A', stroke: 0.1, hiA: 0.35, hiY: 3 }
+    // day-01 is the larger (1200 × 2609) Ponder screenshot, so its spot is in that image's pixels.
+    ponderBig: { say: 'short', box: [505, 448, 692, 492], L: [462, 500], R: [697, 740],
+      weight: 700, size: 35.5, align: 'center', x: 598.5, base: 485.5, color: '#516677', stroke: 0, hiA: 0.3, hiY: 4 },
+    recollect: { say: 'short', box: [294, 628, 414, 663], L: [255, 290], R: [418, 455],
+      weight: 400, size: 26, align: 'center', x: 354, base: 655.5, color: '#56636F', stroke: 0.1, hiA: 0.5, hiY: 2 },
+    turning: { say: 'short', box: [294, 478, 414, 513], L: [255, 290], R: [418, 455],
+      weight: 400, size: 26.1, align: 'center', x: 354, base: 505.5, color: '#5A6670', stroke: 0.1, hiA: 0.35, hiY: 3 }
   };
   var SHOTS = {
-    // day-01 and day-02 are left out: the Ponder screen was retaken with a new layout and the old spot no longer fits
-    // (Albert, 2026-12-03). Put them back, refitted, when the screenshots are retaken.
-    'morning-01': 'morning',
+    'morning-01': 'morning', 'day-01': 'ponderBig', 'day-02': 'ponder',
     'bible-05': 'held', 'bible-06': 'held', 'bible-07': 'held', 'bible-08': 'held',
     'evening-01': 'recollect', 'evening-02': 'turning', 'evening-03': 'turning', 'evening-04': 'turning', 'evening-05': 'turning'
   };
