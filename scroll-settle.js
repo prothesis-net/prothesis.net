@@ -267,6 +267,10 @@
     if (mqRM.matches) { stop(); window.scrollTo(0, t); return; }
     glide(window.scrollY, t, deadZones(L));
   }
+  // "Back to the top" (the Dove’s Path page, phones): glide to the first chapter instead of jumping.
+  [].forEach.call(document.querySelectorAll('[data-top]'), function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); if (lanes() === null) window.scrollTo({ top: 0, behavior: 'smooth' }); else toChapter(0); });
+  });
   // Where the page rests in each chapter (the place a click goes), for mapping the scroll onto the arc.
   function restOf(i) { var out = []; chapterStops(chapters[i], out); return Math.max(0, Math.min(maxY(), Math.min.apply(null, out))); }
 
