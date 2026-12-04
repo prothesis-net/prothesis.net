@@ -428,8 +428,8 @@ footer a { color: inherit; }
 .policy .page li + li { margin-top: .6em; }
 .policy .page ul + p, .policy .page p + ul { margin-top: 1em; }
 
-/* Phones only: a glass button in the bottom-right corner, an arrow up to a line, back to the top. It shows once the
-   first screen is passed. Every page (totop.js adds it). Desktop leaves it out (Albert, 2026-12-03). Hidden while a card flow is open, like the arc. */
+/* Phones only: a glass button in the bottom-right corner, an arrow up to a line, back to the top. It shows only while scrolling back up past the
+   first screen (totop.js), so it never covers what is being read. Every page (totop.js adds it). Desktop leaves it out (Albert, 2026-12-03). Hidden while a card flow is open, like the arc. */
 .dp-totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border-radius:14px;
   display:flex;align-items:center;justify-content:center;color:var(--slate);text-decoration:none;
   background:rgba(246,242,233,.55);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
