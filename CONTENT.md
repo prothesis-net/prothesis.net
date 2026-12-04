@@ -19,7 +19,7 @@ Build the pages from this text exactly. Do not rewrite, shorten, reorder or "imp
 
 ## 1 · Opening — Navy
 
-[NOTE: Logo `assets/img/logo-primary-light.png`, alt "Prothesis", linked to `/`, at the top. Tagline beneath it. The golden arc across the bottom of the chapter.]
+[NOTE: Logo `assets/img/logo-primary-light-tm.png`, alt "Prothesis", linked to `/`, at the top. Tagline beneath it. The golden arc across the bottom of the chapter.]
 
 *Translation ignites purpose*
 

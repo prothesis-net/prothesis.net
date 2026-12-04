@@ -1,5 +1,5 @@
 /* screen-dates.js — the dates inside the app's screenshots show the reader's own today.
-   Each screenshot that shows a date ("Thursday, October 22", "Thu 10-22", "held since Oct 22, 2026") is redrawn in
+   Each screenshot that shows a date ("Thursday, October 22", "Thu 10-22") is redrawn in
    the browser: the old date is smoothed away by blending the background from either side, row by row, and today's
    date is set in its place in the app's own face (Prothesis Basic), size, colour and light edge. The image files are
    never changed; without JavaScript, or if anything fails, the original screenshots show as they are.
@@ -15,8 +15,7 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   var SAY = {
     long:  function (d) { return DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate(); },
-    short: function (d) { return DAYS[d.getDay()].slice(0, 3) + ' ' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); },
-    held:  function (d) { return 'held since ' + MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getDate() + ', ' + d.getFullYear(); }
+    short: function (d) { return DAYS[d.getDay()].slice(0, 3) + ' ' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   };
 
   // Where each date sits (screenshot pixels, 780 × 1688 unless noted), fitted against the originals: the box to clear, the plain
@@ -24,10 +23,6 @@
   var SPOT = {
     morning: { say: 'long', box: [252, 296, 528, 337], L: [200, 240], R: [540, 580],
       weight: 400, size: 28, align: 'center', x: 390, base: 326, color: '#596B77', stroke: 0.2, hiA: 0.7, hiY: 2 },
-    ponder: { say: 'short', box: [327, 303, 452, 335], L: [290, 322], R: [456, 490],
-      weight: 700, size: 26, align: 'center', x: 389.5, base: 329.5, color: '#5B6D79', stroke: 0, hiA: 0.3, hiY: 3 },
-    held: { say: 'held', box: [240, 355, 596, 400], L: [224, 238], R: [600, 650],
-      weight: 400, size: 33.9, align: 'left', x: 245.25, base: 390, color: '#596B77', stroke: 0.2, hiA: 0.6, hiY: 2 },
     // day-01 is the larger (1200 × 2609) Ponder screenshot, so its spot is in that image's pixels.
     ponderBig: { say: 'short', box: [505, 448, 692, 492], L: [462, 500], R: [697, 740],
       weight: 700, size: 35.5, align: 'center', x: 598.5, base: 485.5, color: '#516677', stroke: 0, hiA: 0.3, hiY: 4 },
@@ -37,8 +32,7 @@
       weight: 400, size: 26.1, align: 'center', x: 354, base: 505.5, color: '#5A6670', stroke: 0.1, hiA: 0.35, hiY: 3 }
   };
   var SHOTS = {
-    'morning-01': 'morning', 'day-01': 'ponderBig', 'day-02': 'ponder',
-    'bible-05': 'held', 'bible-06': 'held', 'bible-07': 'held', 'bible-08': 'held',
+    'morning-01': 'morning', 'day-01': 'ponderBig',
     'evening-01': 'recollect', 'evening-02': 'turning', 'evening-03': 'turning', 'evening-04': 'turning', 'evening-05': 'turning'
   };
   var FIRST = ['morning-01', 'day-01', 'evening-01'];   // the cards' faces
