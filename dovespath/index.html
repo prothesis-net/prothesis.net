@@ -18,13 +18,16 @@
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');
+// Arriving through the arc transition, the crossfade is the one motion: the first screen stands in place rather than rising under it (Safari showed it settled, then dropped it mid-rise; Albert, 2026-12-04).
+addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('arrived')});</script>
 <style>
 /* Arc transition to the Dove's Path page (mockup 2026-11-24, not approved): the gold arc carries you across. */
 @view-transition { navigation: auto; }
 ::view-transition-group(dp-arc) { animation-duration: 1s; animation-timing-function: cubic-bezier(.2,.6,.2,1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .8s; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+.arrived .dp-ch1 .r { opacity: 1; transform: none; transition: none; }
 /* The horizon: navy sky above the gold arc, the linen page rising under it. */
 .dp .band { background: linear-gradient(var(--navy), var(--navy)) top / 100% calc(100% - 219px) no-repeat; padding-bottom: 176px; }
 .dp .band .dp-sky, .dp .band .firmament, .dp .band .firmament-glint { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 220px; min-height: 0; pointer-events: none; }
