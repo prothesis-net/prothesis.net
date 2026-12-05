@@ -37,10 +37,10 @@ try{if(sessionStorage.fromDp){sessionStorage.removeItem('fromDp');document.docum
 /* Shown only to someone who came Back to the story from the Dove’s Path page (Albert, 2026-12-04). */
 .story-cue { display: none; }
 .from-dp .story-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 44px; color: var(--linen); text-decoration: none; font-size: clamp(18px, 1.8vw, 22px); font-weight: 700; animation: story-cue-in 1s cubic-bezier(.2,.6,.2,1) .9s both; }
-.story-cue-arrow { color: var(--gold); font-size: 1.3em; line-height: 1; }
-.story-cue:hover .story-cue-arrow { transform: translateY(3px); }
+.story-cue-arrow { display: inline-flex; align-items: center; justify-content: center; width: 1em; height: 1em; color: var(--gold); font-size: 1.4em; line-height: 1; transform: translateX(-.17em) rotate(-90deg); animation: story-cue-bob 2.4s ease-in-out 1.9s infinite; }  /* the « of Back to the story, turned to point down into the story, with a gentle bounce (Albert, 2026-12-04) */
+@keyframes story-cue-bob { 0%, 100% { transform: translate(-.17em, 0) rotate(-90deg); } 50% { transform: translate(-.17em, 6px) rotate(-90deg); } }
 @keyframes story-cue-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .from-dp .story-cue { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .from-dp .story-cue, .story-cue-arrow { animation: none; } }
 </style>
 </head>
 <body class="home">
@@ -57,7 +57,7 @@ try{if(sessionStorage.fromDp){sessionStorage.removeItem('fromDp');document.docum
     <a class="logo-link" href="/"><img class="logo" src="/assets/img/logo-primary-light-tm.png" alt="Prothesis" width="2483" height="335"></a>
     <h1 class="vh">Prothesis</h1>
     <p class="tagline">Translation ignites purpose</p>
-    <a class="story-cue" href="#story">Read through the story here<span class="story-cue-arrow" aria-hidden="true">↓</span></a>
+    <a class="story-cue" href="#story">Read through the story here<span class="story-cue-arrow" aria-hidden="true">«</span></a>
   </div>
   <svg class="firmament" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
     <defs>
