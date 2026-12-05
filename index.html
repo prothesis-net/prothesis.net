@@ -13,7 +13,9 @@
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');
+// Back to the story from the Dove’s Path page lands at the top, with a line pointing into the story (Albert, 2026-12-04).
+try{if(sessionStorage.fromDp){sessionStorage.removeItem('fromDp');document.documentElement.classList.add('from-dp')}}catch(e){}</script>
 <style>
 /* Arc transition to the Dove's Path page (mockup 2026-11-24, not approved): the gold arc carries you across. */
 @view-transition { navigation: auto; }
@@ -32,6 +34,13 @@
 .arch:focus { outline: none; }
 .arch:focus-visible .arch-words { text-decoration: underline; text-underline-offset: 8px; }
 @media (prefers-reduced-motion: reduce) { .app-arc, .arch .chev { transition: none; } .arch:hover .app-arc, .arch:hover .chev { transform: none; } }
+/* Shown only to someone who came Back to the story from the Dove’s Path page (Albert, 2026-12-04). */
+.story-cue { display: none; }
+.from-dp .story-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 44px; color: var(--linen); text-decoration: none; font-size: clamp(18px, 1.8vw, 22px); font-weight: 700; animation: story-cue-in 1s cubic-bezier(.2,.6,.2,1) .9s both; }
+.story-cue-arrow { color: var(--gold); font-size: 1.3em; line-height: 1; }
+.story-cue:hover .story-cue-arrow { transform: translateY(3px); }
+@keyframes story-cue-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .from-dp .story-cue { animation: none; } }
 </style>
 </head>
 <body class="home">
@@ -48,6 +57,7 @@
     <a class="logo-link" href="/"><img class="logo" src="/assets/img/logo-primary-light-tm.png" alt="Prothesis" width="2483" height="335"></a>
     <h1 class="vh">Prothesis</h1>
     <p class="tagline">Translation ignites purpose</p>
+    <a class="story-cue" href="#story">Read through the story here<span class="story-cue-arrow" aria-hidden="true">↓</span></a>
   </div>
   <svg class="firmament" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
     <defs>
@@ -74,7 +84,7 @@
 <div class="key-run">
 <div class="key-stage" aria-hidden="true"><div class="key-canvas"></div><div class="key-wash"></div><div class="key-hopewash"></div></div>
 
-<section class="ch ch-presses">
+<section class="ch ch-presses" id="story">
   <div class="inner">
     <h2 class="sec r">What presses hardest</h2>
     <p class="d2 r s1">Most of us live by whatever drives us hardest.</p>
