@@ -225,6 +225,10 @@ var h=document.querySelector('h1.r');if(h)requestAnimationFrame(function(){h.cla
 
 Only `opacity` and `transform` animate. Nothing else moves except the glint. Under reduced motion nothing moves at all.
 
+**Arriving on `/dovespath` through the arc (2026-12-04, site 64955c0).** The arc is a cross-document view transition (`@view-transition { navigation: auto }`, a 0.8 to 1 s crossfade). The product page's hero lines also rise on load (`.r`, 28 px, 0.9 s, waiting on fonts and icon decode up to 1.2 s). Stacked, iPhone Safari showed the page settled in the crossfade, then dropped about 8 px and faded as it handed over to the live page, then rose again. Fix: a head script on `/dovespath` listens for `pagereveal`; when `e.viewTransition` exists it adds `arrived` to `<html>`, and `.arrived .dp-ch1 .r { opacity: 1; transform: none; transition: none }`. Through the arc the crossfade is the one motion; a direct load keeps the rise. Test it in real Chrome (chrome-devtools), not the Claude browser pane: the pane fires `pageswap` with a `viewTransition` but `pagereveal` gets null.
+
+**The story line (2026-12-04, site 26ba336, 4993519).** "Back to the story" on `/dovespath` links to the top of the home page (not `#our-first-app`, which dropped a visitor on a section that is not the story). Its `onclick` sets `sessionStorage.fromDp`; the home head script reads and removes it and adds `from-dp` to `<html>`. Only then does `.story-cue` show, under the tagline: "Read through the story here" (Albert's words), linking to `#story` (the id on `.ch-presses`, "What presses hardest"). It fades in after 0.9 s and shows once. The gold « of "Back to the story" is turned to point down (rotated -90deg, centred in a 1em box, nudged `translateX(-.17em)` because the glyph's ink sits low) and bounces 6 px every 2.4 s from 1.9 s (ease-in-out); none under reduced motion. CMO review of the cue: passed, no findings.
+
 ## Design principles
 
 1. **One idea per screen.** Each chapter fills the screen and says one thing; the biggest, boldest line in it is the point.
