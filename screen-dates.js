@@ -21,11 +21,11 @@
   // Where each date sits (screenshot pixels, 780 × 1688 unless noted), fitted against the originals: the box to clear, the plain
   // background strips to its left and right (x from–to, same rows), and how the app set the words.
   var SPOT = {
-    morning: { say: 'long', box: [252, 296, 528, 337], L: [200, 240], R: [540, 580],
+    morning: { say: 'long', box: [246, 296, 534, 337], L: [196, 236], R: [546, 586],
       weight: 400, size: 28, align: 'center', x: 390, base: 326, color: '#596B77', stroke: 0.2, hiA: 0.7, hiY: 2 },
     // day-01 is the larger (1200 × 2609) Ponder screenshot, so its spot is in that image's pixels.
-    ponderBig: { say: 'short', box: [505, 448, 692, 492], L: [462, 500], R: [697, 740],
-      weight: 700, size: 35.5, align: 'center', x: 598.5, base: 485.5, color: '#516677', stroke: 0, hiA: 0.3, hiY: 4 },
+    ponderBig: { say: 'short', box: [505, 514, 692, 558], L: [462, 500], R: [697, 740],
+      weight: 700, size: 35.5, align: 'center', x: 599, base: 551.5, color: '#516677', stroke: 0, hiA: 0.3, hiY: 4 },
     recollect: { say: 'short', box: [294, 628, 414, 663], L: [255, 290], R: [418, 455],
       weight: 400, size: 26, align: 'center', x: 354, base: 655.5, color: '#56636F', stroke: 0.1, hiA: 0.5, hiY: 2 },
     turning: { say: 'short', box: [294, 478, 414, 513], L: [255, 290], R: [418, 455],
