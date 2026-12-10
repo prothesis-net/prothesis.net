@@ -40,6 +40,7 @@
   function vh() { return window.innerHeight; }
   function docTop(el) { return el.getBoundingClientRect().top + window.scrollY; }
   function flowOf(card) {
+    if (card.dataset.video) return [{ src: card.dataset.poster, alt: card.dataset.videoAlt || '' }];
     return [].slice.call(card.querySelectorAll('.flow img')).map(function (im) {
       return { src: im.getAttribute('src'), alt: im.getAttribute('alt') };
     });
@@ -129,6 +130,30 @@
   }
 
   /* ---------- the screens: each gets the same stretch, and changes over its middle ---------- */
+  // A card with data-video: opening it plays the short clip once, a glass pill counting down; the poster shows until it starts
+  // (Albert, 2026-12-10: a still first, a short clip on tap, the length shown so the worker knows how long).
+  function addPlayer(host, card) {
+    if (!card.dataset.video) return;
+    var len = +(card.dataset.len || 12);
+    var v = document.createElement('video');
+    v.className = 'oclip'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none';
+    v.src = card.dataset.video; v.setAttribute('aria-hidden', 'true');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'oplay'; b.setAttribute('aria-label', 'Play a ' + len + '-second clip');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+    var t = document.createElement('span'); t.className = 'otime'; t.setAttribute('aria-hidden', 'true');
+    function fmt(s) { s = Math.max(0, Math.ceil(s)); return '0:' + (s < 10 ? '0' : '') + s; }
+    t.textContent = fmt(len);
+    host.classList.add('has-clip'); host.appendChild(v); host.appendChild(b); host.appendChild(t);
+    function go() { host.classList.add('is-playing'); v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () { host.classList.remove('is-playing'); }); }
+    b.addEventListener('click', go);
+    v.preload = 'auto'; go();   // opening the card is the tap: the clip plays at once (Albert, 2026-12-10, "just stick with video")
+    v.addEventListener('timeupdate', function () { t.textContent = fmt((v.duration || len) - v.currentTime); });
+    v.addEventListener('ended', function () {
+      host.classList.remove('is-playing'); host.classList.add('was-played');
+      t.textContent = fmt(len); b.setAttribute('aria-label', 'Play again');
+    });
+  }
   function fillScreens(host, shots) {
     host.innerHTML = '';
     return shots.map(function (s) {
@@ -215,7 +240,7 @@
 
   /* ---------- open ---------- */
   function setExpanded(card) {
-    cards.forEach(function (c) { c.querySelector('.card-plus').setAttribute('aria-expanded', c === card ? 'true' : 'false'); });
+    cards.forEach(function (c) { c.setAttribute('aria-expanded', c === card ? 'true' : 'false'); });
   }
   function openCard(card) {
     if (closing) return;
@@ -245,6 +270,7 @@
     var phoneTop = ophone.offsetTop + 7;                 // the heading and its gap above, plus the phone's frame
     row.style.setProperty('--phh', Math.round(Math.max(300, Math.min(1240, pinH - ptop - phoneTop - 7 - 28))) + 'px');
     var imgs = fillScreens(oscreen, shots);
+    addPlayer(oscreen, card);
     cards.forEach(function (c) { c.classList.toggle('is-open-face', c === card); });
     open = { card: card, mode: 'stage', imgs: imgs, n: n, L: L };
     setDx(); setExpanded(card);
@@ -289,6 +315,7 @@
     pin.querySelector('.card-head').innerHTML = w.h;
     card.appendChild(pin);
     var imgs = fillScreens(pin.querySelector('.oscreen'), shots);
+    addPlayer(pin.querySelector('.oscreen'), card);
     var L = V * (M.pre + (n - 1) * M.seg + M.post);
     card.classList.add('is-open');
     // Settle like a framed view: the card's navy fills the screen (its top just above the top edge) and the words +
@@ -348,7 +375,7 @@
     if (!open || closing) return;
     stopAnim();
     var card = open.card;
-    if (open.mode !== 'stage') { teardown(); card.querySelector('.card-plus').focus({ preventScroll: true }); return; }
+    if (open.mode !== 'stage') { teardown(); card.focus({ preventScroll: true }); return; }
     // Ease the panel out where it stands; the cards roll back in. No scrolling.
     closing = true; held = null;
     var from = parseFloat(row.dataset.p) || 0, t0 = performance.now();
@@ -357,7 +384,7 @@
       var k = clamp((t - t0) / CLOSE_MS, 0, 1);
       applyPart(from * (1 - k));
       if (k < 1) requestAnimationFrame(step);
-      else { closing = false; teardown(); card.querySelector('.card-plus').focus({ preventScroll: true }); }
+      else { closing = false; teardown(); card.focus({ preventScroll: true }); }
     };
     requestAnimationFrame(step);
   }
