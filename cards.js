@@ -137,7 +137,8 @@
     var len = +(card.dataset.len || 12);
     var v = document.createElement('video');
     v.className = 'oclip'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none';
-    v.src = card.dataset.video; v.setAttribute('aria-hidden', 'true');
+    v.src = card.dataset.video;
+    if (card.dataset.videoAlt) { v.setAttribute('aria-label', card.dataset.videoAlt); v.title = card.dataset.videoAlt; } else v.setAttribute('aria-hidden', 'true');
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'oplay'; b.setAttribute('aria-label', 'Play a ' + len + '-second clip');
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
