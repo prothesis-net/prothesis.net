@@ -249,7 +249,7 @@ addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentE
   <section class="beta">
     <h2>The Beta</h2>
     <p>The Beta is with Apple for review now. Leave your email &amp;&nbsp;we’ll invite you a few at a time, as places open.</p>
-    <form class="join" onsubmit="return false">
+    <form class="join" action="https://prothesis-waitlist.prothesis.workers.dev/subscribe" method="post">
       <fieldset class="join-phone">
         <legend>Which phone do you use?</legend>
         <label><input type="radio" name="phone" value="iphone" required> <span>iPhone — join the Beta</span></label>
@@ -509,10 +509,12 @@ addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentE
       </div>
       <div class="join-row">
       <label class="vh" for="join-email">Email address</label>
-      <input class="join-email" id="join-email" name="email" type="email" placeholder="you@example.com">
+      <input class="join-email" id="join-email" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" placeholder="you@example.com">
+      <span class="join-trap" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></span>
       <button class="btn" type="submit">Sign up for the Beta</button>
       </div>
     </form>
+    <p class="join-msg" role="status" aria-live="polite"></p>
     <div class="offer">
       <div class="offer-side"><p class="offer-k">Free, always</p><p>Hearing His Word: the Berean Standard Bible and the daily practice.</p></div>
       <div class="offer-side"><p class="offer-k">Optional subscription</p><p>Searching the Bible by word or question, help memorizing Scripture, word study, and more.</p><p class="offer-price">After the Beta, US&nbsp;$9.99 a month.</p></div>
@@ -540,6 +542,7 @@ Promise.all(waits).then(rise,rise);setTimeout(rise,1200);})();
 <script src="/cards.js" defer></script>
 <script src="/screen-dates.js" defer></script>
 <script src="/scroll-settle.js" defer></script>
+<script src="/waitlist.js" defer></script>
 <script src="/totop.js" defer></script>
 </body>
 </html>
