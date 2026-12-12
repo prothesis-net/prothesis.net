@@ -70,6 +70,7 @@
       if (u.protocol === 'mailto:') link = 'mailto';
       else link = u.host === location.host ? (u.pathname === location.pathname ? '' : u.pathname) : u.hostname;
     } catch (_) {}
+    if (link) send();   // report at the tap as well: Safari on iPhone can drop the report sent as the page is left. The later report, if it arrives, replaces this one.
   }, true);
 
   // Where the visitor came from: this site (so the Worker knows it is the same visit) or another site's name. No address, no search words.
