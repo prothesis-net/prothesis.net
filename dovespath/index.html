@@ -149,73 +149,443 @@ addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentE
   "@context": "https://schema.org",
   "@type": "VideoObject",
   "name": "Dove’s Path. Evening: bring the day back to Him.",
-  "description": "Reflect: the evening cards, Recollect, then the jots held from the day",
-  "thumbnailUrl": "https://prothesis.net/assets/video/evening-poster.webp",
-  "contentUrl": "https://prothesis.net/assets/video/evening.mp4",
-  "uploadDate": "2026-12-10",
-  "duration": "PT13S"
+  "description": "Reflect: Recollect, then the jots held from the day",
+  "thumbnailUrl": "https://prothesis.net/assets/img/app/evening-reflect-poster.webp",
+  "contentUrl": "https://prothesis.net/assets/video/evening-reflect.mp4",
+  "uploadDate": "2026-12-12",
+  "duration": "PT8S"
  }
 ]
 </script>
-</head>
+<style>
+.hx{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate}
+.hx-bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 28px}
+.hx-bar .logo{width:150px}
+.hx-bar a.hx-story{font-size:14px;letter-spacing:.12em;text-decoration:none;color:inherit;opacity:.8}
+.hx-phone{--pw:300px;position:relative;width:var(--pw);padding:calc(var(--pw)*.022);border-radius:calc(var(--pw)*.155);background:#0a0a0a;
+  box-shadow:0 0 0 2px #9a958d,0 0 0 3.5px #5d5a55,0 30px 70px rgba(0,0,0,.45);flex:none;transition:box-shadow 2s ease}
+.hx-phone::before,.hx-phone::after{content:"";position:absolute;width:4px;border-radius:2px;background:#8a857e}
+.hx-phone::before{left:-6px;top:18%;height:7%;box-shadow:0 calc(var(--pw)*.2) 0 #8a857e}
+.hx-phone::after{right:-6px;top:25%;height:11%}
+.hx-screen{position:relative;display:block;width:100%;aspect-ratio:590/1282;border-radius:calc(var(--pw)*.135);overflow:hidden;background:#1a1f24}
+.hx-screen video,.hx-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hx-mark{display:flex;align-items:center;gap:14px}
+.hx-mark img.i{width:64px;height:64px;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.hx-mark img.w{width:210px;height:auto}
+.hx h1{line-height:1.04;margin:0;text-wrap:balance}
+.hx-sub{font-size:clamp(20px,2.1vw,28px);line-height:1.3;font-weight:700}
+.hx-sub span{display:block}
+.hx-sub span:last-child{font-weight:400;font-size:.86em;margin-top:8px}
+.hx-what{font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.hx-go{display:inline-block;padding:15px 26px;border-radius:12px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;font-size:19px}
+.pv{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:99;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(10,10,10,.82);font:600 13px/1 system-ui}
+.pv a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.pv a i{font-style:normal}
+.pv a.on{background:#d6ba6b;color:#101b23}
+@media(max-width:560px){.pv{font-size:11px}.pv a{padding:7px 8px}.pv a i{display:none}}
+
+/* ---- the day: veil, dawn, midday, dusk ---- */
+.hb{color:var(--navy);transition:color 1.6s ease;background:#070c11}
+.hb-sky{position:absolute;inset:0;z-index:-1;transition:opacity 2.2s ease;opacity:0}
+.hb-sky.m{background:linear-gradient(#f6e7c4 0%,#f3ecd9 45%,#F3F3ED 100%)}
+.hb-sky.d{background:linear-gradient(#cfdfe6 0%,#e6ecea 50%,#F3F3ED 100%)}
+.hb-sky.e{background:linear-gradient(#101B23 0%,#1c2f3c 55%,#3A5267 100%)}
+.hb[data-t="m"] .hb-sky.m,.hb[data-t="d"] .hb-sky.d,.hb[data-t="e"] .hb-sky.e{opacity:1}
+.hb[data-t="e"],.hb[data-t="v"]{color:var(--linen)}
+.hb .hx-bar .logo{transition:filter 1.6s,opacity 1.6s}
+.hb[data-t="m"] .hx-bar .logo,.hb[data-t="d"] .hx-bar .logo{filter:brightness(0) saturate(100%) invert(9%) sepia(13%) saturate(1500%) hue-rotate(160deg)}
+.hb[data-t="v"] .hx-bar{opacity:.35}
+.hx-bar{transition:opacity 1.6s}
+.hb-arc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hb-arc .line{fill:none;stroke:#d6ba6b;stroke-width:1.6;vector-effect:non-scaling-stroke;transition:opacity 2.4s ease}
+.hb[data-t="v"] .hb-arc .line{opacity:0}
+.hb-arc .dust{display:none;fill:none;stroke:#f2cc52;stroke-width:9;vector-effect:non-scaling-stroke;opacity:.16;filter:blur(5px);stroke-dasharray:1;stroke-dashoffset:1}
+.hb.vc .hb-arc .dust{display:inline}
+.hb-sun{position:absolute;left:0;top:0;z-index:1;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;will-change:transform;
+  background:radial-gradient(circle,#fff5c8 0,#f6d566 18%,rgba(242,204,82,.55) 34%,rgba(242,204,82,0) 68%);transition:opacity 2s ease}
+.hb[data-t="v"] .hb-sun{opacity:0}
+.hb[data-t="e"] .hb-sun{background:radial-gradient(circle,#fff 0,#f4e3b0 16%,rgba(232,213,154,.4) 32%,rgba(232,213,154,0) 66%)}
+.hb-in{position:relative;z-index:2;max-width:1180px;margin:0 auto;min-height:100svh;padding:20svh 32px 4svh;display:grid;grid-template-columns:1fr auto 1fr;gap:44px;align-items:center}
+.hb-l,.hb-r,.hb-cap{transition:opacity 1.8s ease .5s}
+.hb[data-t="v"] .hb-l,.hb[data-t="v"] .hb-r,.hb[data-t="v"] .hb-cap{opacity:0;transition-delay:0s}
+.hb-l{justify-self:end;max-width:400px}
+.hb-l h1{font-size:clamp(34px,4.2vw,60px);margin:26px 0 16px}
+.hb-q{font-family:"Prothesis Scripture",serif;font-style:italic;font-size:clamp(20px,2.1vw,30px);line-height:1.2;margin-top:26px;color:var(--goat-d);transition:color 1.6s}
+.hb[data-t="e"] .hb-q,.hb[data-t="v"] .hb-q{color:var(--gold)}
+.hb-l .hx-what{opacity:.7;margin-top:22px}
+.hb-l .hx-go{margin-top:22px}
+.hb .hx-phone{--pw:clamp(200px,30svh,290px)}
+.hb[data-t="v"] .hx-phone{box-shadow:0 0 0 2px #9a958d,0 0 0 3.5px #5d5a55,0 0 90px 10px rgba(214,186,107,.28),0 0 220px 40px rgba(214,186,107,.12)}
+/* The home screen: dim everywhere, lit where the day is. */
+.hv-home{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.5,0,.2,1),opacity .9s ease}
+.hv-home img.base{filter:brightness(.74) saturate(.8);transition:filter 2s ease}
+.hb[data-t="v"] .hv-home img.base{filter:brightness(.46) saturate(.55)}
+.hv-home img.lit{opacity:0;transition:opacity 1.4s ease .4s;filter:brightness(1.08) saturate(1.15)}
+.hv-home img.lit.m{-webkit-mask-image:radial-gradient(ellipse 34% 8.5% at 50% 81%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 34% 8.5% at 50% 81%,#000 55%,transparent 100%)}
+.hv-home img.lit.d{-webkit-mask-image:radial-gradient(ellipse 30% 6% at 50% 67.6%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 30% 6% at 50% 67.6%,#000 55%,transparent 100%)}
+.hv-home img.lit.e{-webkit-mask-image:radial-gradient(ellipse 30% 6% at 50% 59.2%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 30% 6% at 50% 59.2%,#000 55%,transparent 100%)}
+.hb[data-t="m"] .hv-home img.lit.m,.hb[data-t="d"] .hv-home img.lit.d,.hb[data-t="e"] .hv-home img.lit.e{opacity:1}
+.hv-ring{position:absolute;left:50%;width:10%;aspect-ratio:1;margin-left:-5%;border-radius:50%;border:1.5px solid #f2cc52;opacity:0;pointer-events:none}
+.hb[data-t="m"] .hv-ring{top:78.6%}.hb[data-t="d"] .hv-ring{top:65.2%}.hb[data-t="e"] .hv-ring{top:56.8%}
+.hv-ring.go{animation:hv-ring 1.5s ease-out}
+@keyframes hv-ring{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(7.5,3)}}
+.hb[data-t="m"] .hv-home{transform-origin:50% 81%}.hb[data-t="d"] .hv-home{transform-origin:50% 67.6%}.hb[data-t="e"] .hv-home{transform-origin:50% 59.2%}
+.hx-screen.open .hv-home{transform:scale(2.3);opacity:0}
+.hb .hx-screen video{opacity:0;transition:opacity .9s ease}
+.hb .hx-screen.open video.on{opacity:1}
+.hb-r{max-width:360px}
+.hb-tab{display:block;width:100%;text-align:left;background:none;border:0;padding:16px 0 16px 22px;border-left:2px solid currentColor;color:inherit;font:inherit;cursor:pointer;opacity:.38;transition:opacity .6s ease,border-color .6s}
+.hb-tab b{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.hb-tab span{display:block;font-size:clamp(26px,2.8vw,40px);line-height:1.22;font-weight:700;max-height:0;overflow:hidden;transition:max-height .7s ease}
+.hb-tab.on{opacity:1;border-left-color:var(--gold)}
+.hb-tab.on span{max-height:6em}
+.hb .hx-mark img.w.lin{display:none}
+.hb[data-t="e"] .hx-mark img.w.nav,.hb[data-t="v"] .hx-mark img.w.nav{display:none}.hb[data-t="e"] .hx-mark img.w.lin,.hb[data-t="v"] .hx-mark img.w.lin{display:block}
+.hb-alive{max-width:900px;margin:0 auto 34px;padding:0 24px;font-family:"Prothesis Scripture",serif;font-style:italic;font-size:clamp(26px,3.4vw,46px);line-height:1.15;color:var(--navy)}
+@media(max-width:860px){
+  .hb-in{grid-template-columns:1fr;gap:14px;padding:78px 22px 26px;text-align:center;justify-items:center;align-content:start}
+  .hb-l{justify-self:center}.hb .hx-mark{justify-content:center}.hb .hx-mark img.i{width:44px;height:44px;border-radius:10px}.hb .hx-mark img.w{width:150px}
+  .hb-l h1{margin:14px 0 0}.hb-l .hx-sub,.hb-l .hx-go{display:none}.hb-l .hx-what{margin-top:10px;font-size:12px}
+  .hb .hx-phone{--pw:min(46vw,25svh);order:3;margin-top:6px}
+  .hb-r{display:flex;gap:6px;order:2;max-width:none}
+  .hb-tab{border-left:0;border-bottom:2px solid currentColor;padding:8px 12px;text-align:center}.hb-tab.on{border-bottom-color:var(--gold)}
+  .hb-tab b{margin:0}.hb-tab span{display:none}
+  .hb-cap{order:4;font-weight:700;font-size:22px;line-height:1.25;min-height:1.4em}
+  .hb-sun{width:110px;height:110px;margin:-55px 0 0 -55px}
+}
+@media(min-width:861px){.hb-cap{display:none}}
+</style><style>
+/* top bar: logo with The Story under it; the site links at the right */
+.hx-bar{align-items:flex-start}
+.hb-brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hb-brand a.hx-story{display:inline-flex;align-items:center;gap:7px;font-size:14px;letter-spacing:.08em;text-decoration:none;color:inherit;opacity:.75}
+.hb-brand a.hx-story .hs-ch{font-size:24px;line-height:14px;height:14px;display:block;letter-spacing:0;transform:translateY(-2px)}
+.hb-brand a.hx-story:hover{opacity:1}
+.hb-nav{display:flex;align-items:center;gap:24px;padding-top:4px}
+.hb-nav a{color:inherit;text-decoration:none;font-size:15px;letter-spacing:.06em;opacity:.85}
+.hb-nav a:hover{opacity:1}
+.hb-nav img{height:17px;width:auto;display:block}
+.hb-nav .lin{display:none}
+.hb[data-t="e"] .hb-nav .nav,.hb[data-t="v"] .hb-nav .nav{display:none}.hb[data-t="e"] .hb-nav .lin,.hb[data-t="v"] .hb-nav .lin{display:block}
+.hb[data-t="v"] .hb-nav,.hb[data-t="v"] .hb-brand a.hx-story{opacity:.3}
+
+/* three columns: the headline, the phone with the app's name over it, the promise */
+.hb-in{grid-template-columns:1fr auto 1fr;gap:56px;padding:96px 40px 3svh;align-items:center}
+.hb-l{justify-self:end;max-width:380px;text-align:center}
+.hb-l h1,.hb-hold{font-size:clamp(26px,2.6vw,36px);line-height:1.2;font-weight:700}
+.hb-l h1{margin:0}
+.hb-list{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.hb-list .hb-tab{border:0;padding:8px 0;text-align:center;width:auto;opacity:.4}
+.hb-list .hb-tab b{margin-bottom:4px}
+.hb-list .hb-tab span{max-height:none;font-size:clamp(20px,1.9vw,26px);line-height:1.2}
+.hb-list .hb-tab::after{content:"";display:block;width:0;height:2px;margin:6px auto 0;background:var(--gold);transition:width .6s ease}
+.hb-list .hb-tab.on{opacity:1}.hb-list .hb-tab.on::after{width:36px}
+.hb-tag{font-style:italic}
+/* Hear and Hold start on the same line, beside the phone's upper middle */
+.hb-in{--ph:clamp(180px,calc((100svh - 372px) / 2.2),262px);align-items:start}
+.hb-l,.hb-r{padding-top:calc(40px + var(--ph) * 1.08)}
+.hb-l .hb-row{justify-content:center;margin-top:28px}
+.hb-l .hb-cap{text-align:center}
+.hb-c{display:flex;flex-direction:column;align-items:center;transition:opacity 1.8s ease .5s}
+.hb-c .hx-mark{gap:12px}
+.hb-c .hx-mark img.i{width:46px;height:46px;border-radius:11px}
+.hb-c .hx-mark img.w{width:170px}
+.hb-tag{margin:8px 0 18px;font-size:16px;letter-spacing:.03em;opacity:.85}
+.hb[data-t="v"] .hb-c .hx-mark,.hb[data-t="v"] .hb-tag,.hb[data-t="v"] .hb-row,.hb[data-t="v"] .hb-cap{opacity:0}
+.hb-c .hx-mark,.hb-tag,.hb-row,.hb-cap{transition:opacity 1.8s ease .5s}
+.hb .hx-phone{--pw:clamp(180px,calc((100svh - 372px) / 2.2),262px)}
+.hb-r{justify-self:start;max-width:340px;text-align:center}
+.hb-hold{margin:0}
+.hb-r .hx-go{margin-top:26px;display:inline-flex;align-items:center;gap:10px}
+.hb-r .hx-go svg{width:14px;height:14px}
+.hb-os{display:flex;gap:10px;margin-top:18px;justify-content:center}
+.hb-os span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;border:1px solid currentColor;font-size:14px;letter-spacing:.04em;opacity:.7}
+.hb-os svg{width:11px;height:17px}
+
+/* the day's row under the phone */
+.hb-row{display:flex;gap:6px;margin-top:16px}
+.hb-row .hb-tab{border-left:0;border-bottom:2px solid currentColor;padding:6px 12px;text-align:center;width:auto}
+.hb-row .hb-tab.on{border-bottom-color:var(--gold)}
+.hb-row .hb-tab b{margin:0}.hb-row .hb-tab span{display:none}
+.hb-cap{display:block!important;margin:10px 0 0;font-weight:700;font-size:20px;min-height:1.3em}
+
+/* the phone: launch screen, then the home screen for that part of the day */
+.hv-home{opacity:0}
+.hb[data-t="m"] .hv-home.m,.hb[data-t="d"] .hv-home.d,.hb[data-t="e"] .hv-home.e{opacity:1}
+.hx-screen.open .hv-home{opacity:0!important}
+.hv-home img.base{filter:none}
+.hv-home img.lit{filter:brightness(1.06) saturate(1.2)}
+.hv-ring{z-index:4}
+.hv-launch{position:absolute;inset:0;background:#F3F3ED;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .7s ease;z-index:3}
+.hv-launch img{position:static;width:38%;height:auto;inset:auto}
+.hx-screen.boot .hv-launch{opacity:1}
+.hv-veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1.2s ease;z-index:2}
+.hv-veil img{position:static;width:38%;height:auto;filter:brightness(0) invert(.93) sepia(.25);opacity:.42}
+.hb[data-t="v"] .hv-veil{opacity:1}
+.hb[data-t="v"] .hx-screen{background:#050708}
+.hb .hx-screen{background:#050708}
+
+.hb[data-t="m"] .hb-sun{background:radial-gradient(circle,#fff0e4 0,#f6ae8a 17%,rgba(238,138,112,.5) 33%,rgba(238,138,112,0) 68%)}
+.hb[data-t="e"] .hb-sun{background:radial-gradient(circle,#fbfaf4 0,#f1eee3 11%,rgba(236,233,220,.32) 15%,rgba(236,233,220,.1) 32%,rgba(236,233,220,0) 56%)}
+.hb-arc{left:50%;width:max(100%,1100px);transform:translateX(-50%)}
+@media(max-width:860px){
+  .hx-bar{padding:16px 18px}
+  .hb .hb-c .hx-phone{order:0}
+  .hx-bar .logo{width:118px}
+  .hb-nav{gap:14px}.hb-nav a{font-size:13px}.hb-nav img{height:13px}
+  .hb-in{grid-template-columns:1fr;gap:10px;padding:92px 20px 28px;text-align:center;justify-items:center}
+  .hb-l{justify-self:center;text-align:center}
+  .hb-c .hx-mark img.i{width:36px;height:36px;border-radius:8px}.hb-c .hx-mark img.w{width:130px}
+  .hb-tag{margin:6px 0 12px;font-size:14px}
+  .hb .hx-phone{--pw:min(46vw,24svh)}
+  .hb-l{order:1}.hb-c{order:2}
+  .hb-l{display:contents}.hb-l h1{order:1}.hb-l .hb-row{order:3;margin-top:14px}.hb-l .hb-cap{order:4}.hb-r{order:5!important}
+  .hb-l,.hb-r{padding-top:0}
+  .hb-l h1,.hb-hold{font-size:28px}
+  .hb-r{display:block;order:3;justify-self:center;text-align:center;margin-top:18px}
+  .hb-os{justify-content:center}
+}
+.hv-home.n{opacity:0!important}.hx-screen.night .hv-home.n{opacity:1!important;transform:none}.hx-screen.night .hv-home.e{opacity:0!important}
+.hb-c .hx-mark{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-content:center;column-gap:22px;row-gap:0;align-items:center}
+.hb-c .hx-mark img.i{grid-row:1/3}
+.hb-c .hx-mark img.w{align-self:end;justify-self:center}
+.hb-tl{grid-column:2;align-self:start;margin-top:4px;font-size:16px;line-height:1.15;font-style:italic;color:#8a6f22;text-align:center;justify-self:center}
+.hb[data-t="e"] .hb-tl,.hb[data-t="v"] .hb-tl{color:var(--gold,#D6BA6B)}
+.hb-move{position:relative;height:1.5em;overflow:hidden;width:100%;text-align:center}
+.hb .hb-move{font-size:19px;margin:14px 0 6px;overflow:visible;clip-path:inset(0 -400px)}
+.hb .hb-move span{left:50%;right:auto;width:min(480px,94vw);margin-left:calc(min(480px,94vw) / -2)}
+.hb .hb-tl{white-space:nowrap;font-size:14px}
+.hb-move span{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(90%);transition:transform .8s ease,opacity .8s ease}
+.hb-move span.on{opacity:1;transform:none}
+/* desktop: the headline sits at the top, above the arc, as on a phone (Albert, 2026-12-12) */
+@media(min-width:861px){
+  /* both side blocks the same width, so the whole group centres on the phone (2026-12-12) */
+  .hb .hb-in{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:clamp(20px,3.5vw,56px);padding-left:clamp(16px,3vw,40px);padding-right:clamp(16px,3vw,40px)}
+  .hb .hb-l,.hb .hb-r{width:100%;max-width:340px;box-sizing:border-box;min-width:0}
+  .hb .hb-l{justify-self:end}.hb .hb-r{justify-self:start}
+}
+@media(max-width:860px){.hb-tl{font-size:13px;margin-top:3px}.hb-move{height:1.45em}.hb-c .hx-mark{column-gap:18px}
+  .hb .hb-move{font-size:16px;margin:12px 0 4px}
+  /* the arc runs under the headline on a phone, in its own space (Albert, 2026-12-12) */
+  .hb .hb-l h1{margin-bottom:34px}
+  .hb .hb-arc{transform:translateX(-50%) translateY(72px)}}
+</style><style>
+.wa{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:0;overflow:hidden;pointer-events:none;color:#8fa6b6;transition:color 2.4s ease,opacity 2.4s ease;
+  -webkit-mask-image:linear-gradient(transparent,#000 38%);mask-image:linear-gradient(transparent,#000 38%)}
+.hb[data-t="v"] .wa{color:#5d7486;opacity:.55}
+.hb[data-t="m"] .wa{color:#c79a36}
+.hb[data-t="d"] .wa{color:#3A5267}
+.hb[data-t="e"] .wa{color:#e8d59a}
+.wa-l{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:wa-slide linear infinite;will-change:transform}
+.wa-l svg{display:block;width:100%;height:100%}
+@keyframes wa-slide{to{transform:translateX(-50%)}}
+/* now and then a ring opens on the water, as if something touched it */
+.wa-ring{position:absolute;width:240px;height:54px;margin:-27px 0 0 -120px;border-radius:50%;border:1.5px solid currentColor;opacity:0;animation:wa-ring 11s ease-out infinite}
+.wa-ring:nth-of-type(2){animation-delay:-4.2s;animation-duration:14s}
+.wa-ring:nth-of-type(3){animation-delay:-8.4s;animation-duration:17s}
+@keyframes wa-ring{0%{opacity:0;transform:scale(.1)}6%{opacity:.75}38%{opacity:0;transform:scale(1.9)}100%{opacity:0;transform:scale(1.9)}}
+@media(prefers-reduced-motion:reduce){.wa-l,.wa-ring{animation:none}}
+</style>
+<style>
+.dp-bar{align-items:flex-start}
+.dp-bar .bb{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.dp-bar .bb a.st{display:inline-flex;align-items:center;gap:7px;font-size:14px;letter-spacing:.08em;color:var(--linen);text-decoration:none;opacity:.75}
+.dp-bar .bb a.st span{font-size:24px;line-height:14px;height:14px;display:block;transform:translateY(-2px)}
+.dp-bar .dp-bar-links{padding-top:2px}
+.dp-bar .dp-bar-link img{height:17px;width:auto;display:block}
+html.dp-bar-top .hx-bar{opacity:0}
+.hb-alive{text-align:center;margin-top:75px!important;margin-bottom:20px!important}
+.dp-cards .cards-wrap{margin-top:4px}   /* the heading sits midway between the painting and the cards */
+@media(max-width:860px){.hb-alive{margin-top:10px!important;margin-bottom:34px!important}}
+.hb-caps{display:none}
+.hb-caps{transition:opacity 1.8s ease .5s}.hb[data-t="v"] .hb-caps{opacity:0;transition-delay:0s}
+@media(max-width:860px){
+  .hb .dk{display:none}
+  .hb-in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:12px;
+    grid-template-areas:"h h h" "m m m" "t t t" "cl ph cr" "r r r"}
+  .hb-l,.hb-c{display:contents}
+  .hb-l h1{grid-area:h;justify-self:center;font-size:clamp(22px,6.6vw,28px);white-space:nowrap}
+  .hb-c .hx-mark{grid-area:m;justify-self:center}
+  .hb-tag{grid-area:t;justify-self:center}
+  .hb .hx-phone{grid-area:ph}
+  .hb-l .hb-cap{display:none!important}
+  .hb-caps{grid-area:cl;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:34px;justify-self:end}
+  .hb-caps span{font-weight:700;font-size:18px;opacity:.35;transition:opacity .6s ease}
+  .hb-caps span.on{opacity:1}
+  .hb-l .hb-row{grid-area:cr;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;margin:0;justify-self:start}
+  .hb-l .hb-row .hb-tab{padding:6px 2px;font-size:12px}
+  .hb-r{grid-area:r}
+  /* Each pair sits level with its step on the home screen, read upward as the day runs (Albert, 2026-12-12):
+     Listen / Morning at Lectio Table, Keep / Day at Ponder, Return / Evening at Reflect.
+     Word centres measured on home-*.webp (780 x 1696): Reflect y 981, Ponder y 1132, Lectio Table y 1346.
+     The screen sits inside the phone's 1.04% bezel; each label is centred on its word, the underline left out. */
+  .hb-caps,.hb-l .hb-row{display:block;position:relative;align-self:stretch;width:max-content;gap:0}
+  .hb-caps span,.hb-l .hb-row .hb-tab{position:absolute;top:calc(1.04% + var(--y) * .9792);transform:translateY(-50%);line-height:1.2}
+  .hb-caps span{right:0}
+  .hb-l .hb-row .hb-tab{left:0;padding:0 2px;border-bottom:0;white-space:nowrap}
+  .hb-l .hb-row .hb-tab::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 6px);height:2px;background:currentColor}
+  .hb-l .hb-row .hb-tab.on::after{background:var(--gold)}
+  .hb-caps span[data-t="m"],.hb-l .hb-row .hb-tab[data-t="m"]{--y:79.36%}
+  .hb-caps span[data-t="d"],.hb-l .hb-row .hb-tab[data-t="d"]{--y:68.60%}   /* midway between the other two, so the rows are evenly spaced (Albert, 2026-12-12); Ponder itself is at 66.75% */
+  .hb-caps span[data-t="e"],.hb-l .hb-row .hb-tab[data-t="e"]{--y:57.84%}
+  .hb-caps{min-width:4.2em}.hb-l .hb-row{min-width:5.6em}
+  /* Morning / Day / Evening the same size as Listen / Keep / Return; the underline just under the word (Albert, 2026-12-12) */
+  .hb-l .hb-row .hb-tab b{font-size:18px;line-height:1.2;letter-spacing:.06em}
+  .hb-l .hb-row .hb-tab::after{top:calc(100% + 2px)}
+  .hb-caps span,.hb-l .hb-row .hb-tab{transform:translateY(calc(-50% + 2px))}
+}
+.dp .dp-practice .dp-wm{display:block;height:.9em;width:auto;margin:0 auto .35em}
+.dp .dp-practice .dp-line{display:block}
+/* card text centred inside each card */
+.dp .card,.dp .obody .card-kicker,.dp .obody .card-head,.dp .obody .card-sub{text-align:center}
+.dp .card .card-phone{margin-left:auto;margin-right:auto}
+/* What it keeps, larger so it holds its own screen beside the rest of the page */
+.dp .dp-ch-keeps .keeps{max-width:900px}
+.dp .dp-ch-keeps .keeps h2{font-size:clamp(32px,3.8vw,52px);line-height:1.12;margin-bottom:.6em}
+.dp .dp-ch-keeps .keeps p{font-size:clamp(20px,2.1vw,28px);line-height:1.45}
+.dp .dp-ch-keeps .keeps p.small{font-size:clamp(16px,1.4vw,19px);margin-top:22px}
+@media(max-width:860px){.dp-bar .dp-bar-links{display:flex;gap:14px}.dp-bar .dp-bar-link img{height:13px}.dp-bar .bb a.st{font-size:13px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var bar=document.querySelector('.dp-bar');if(!bar)return;
+  var logo=bar.querySelector('.dp-bar-logo'),bb=document.createElement('div');bb.className='bb';
+  bar.insertBefore(bb,logo);bb.appendChild(logo);
+  var st=document.createElement('a');st.className='st';st.href='/';st.innerHTML='<span aria-hidden="true">\u00ab</span>The Story';bb.appendChild(st);
+  var dp=bar.querySelector('a[href="/dovespath/"],.dp-bar-link.is-here');if(dp)dp.innerHTML='<img src="/assets/img/app/doves-path-wordmark-linen.svg" alt="Dove\u2019s Path">';});
+</script>
+<style>
+.hb .hx-go svg{display:none}
+.hb .hx-go{border-radius:0;padding:16px 34px 30px;clip-path:url(#betaShape);-webkit-clip-path:url(#betaShape)}
+.hb .hb-os{gap:min(130px,30vw);margin-top:-10px;justify-content:center}   /* iPhone and Android spread apart; the arrow's point sits between them */
+</style><style>
+.hb-comet{display:none}
+@media(min-width:861px){
+  .hb-comet{display:block;position:absolute;z-index:6;top:118px;left:50%;margin:0;white-space:nowrap;pointer-events:none;
+    font-size:clamp(34px,3.4vw,46px);line-height:1.2;font-weight:700;color:#f4efe2;transform:translateX(-50%);
+    opacity:0;animation:hbCometIn 1.4s ease .35s forwards}
+  .hb-comet.tail{animation:none}
+  @keyframes hbCometIn{to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){.hb-comet{display:none!important}}
+</style></head>
 <body class="about dp">
-<div class="dp-ch dp-ch1" data-settle="Dove’s Path">
-<header class="band">
-  <div class="inner">
-    <a class="logo-link" href="/"><img class="logo" src="/assets/img/logo-primary-light-tm.png" alt="Prothesis" width="2483" height="335"></a>
-    <p class="tagline">Translation ignites purpose</p>
+
+
+
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="betaShape" clipPathUnits="objectBoundingBox"><path d="M.05,0H.95Q1,0 1,.16V.56Q1,.65 .95,.69L.56,.96Q.5,1 .44,.96L.05,.69Q0,.65 0,.56V.16Q0,0 .05,0Z"/></clipPath></svg><div class="dp-ch hx hb va" data-settle="Dove’s Path" data-t="v" data-v="a">
+  <div class="hb-sky m"></div><div class="hb-sky d"></div><div class="hb-sky e"></div>
+  
+
+<div class="wa" aria-hidden="true"><div class="wa-l" style="animation-duration:95s;animation-direction:normal;opacity:0.55"><svg viewBox="0 0 2000 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg0" gradientUnits="userSpaceOnUse" x1="0" x2="250" spreadMethod="repeat"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".5" stop-color="currentColor" stop-opacity="1"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="M 0 40.0 L 20 42.0 L 40 43.9 L 60 45.4 L 80 46.5 L 100 47.1 L 120 47.2 L 140 46.9 L 160 46.3 L 180 45.6 L 200 44.8 L 220 44.2 L 240 43.9 L 260 43.9 L 280 44.2 L 300 44.8 L 320 45.6 L 340 46.3 L 360 46.9 L 380 47.2 L 400 47.1 L 420 46.5 L 440 45.4 L 460 43.9 L 480 42.0 L 500 40.0 L 520 38.0 L 540 36.1 L 560 34.6 L 580 33.5 L 600 32.9 L 620 32.8 L 640 33.1 L 660 33.7 L 680 34.4 L 700 35.2 L 720 35.8 L 740 36.1 L 760 36.1 L 780 35.8 L 800 35.2 L 820 34.4 L 840 33.7 L 860 33.1 L 880 32.8 L 900 32.9 L 920 33.5 L 940 34.6 L 960 36.1 L 980 38.0 L 1000 40.0 L 1020 42.0 L 1040 43.9 L 1060 45.4 L 1080 46.5 L 1100 47.1 L 1120 47.2 L 1140 46.9 L 1160 46.3 L 1180 45.6 L 1200 44.8 L 1220 44.2 L 1240 43.9 L 1260 43.9 L 1280 44.2 L 1300 44.8 L 1320 45.6 L 1340 46.3 L 1360 46.9 L 1380 47.2 L 1400 47.1 L 1420 46.5 L 1440 45.4 L 1460 43.9 L 1480 42.0 L 1500 40.0 L 1520 38.0 L 1540 36.1 L 1560 34.6 L 1580 33.5 L 1600 32.9 L 1620 32.8 L 1640 33.1 L 1660 33.7 L 1680 34.4 L 1700 35.2 L 1720 35.8 L 1740 36.1 L 1760 36.1 L 1780 35.8 L 1800 35.2 L 1820 34.4 L 1840 33.7 L 1860 33.1 L 1880 32.8 L 1900 32.9 L 1920 33.5 L 1940 34.6 L 1960 36.1 L 1980 38.0 L 2000 40.0 V 400 H 0 Z" fill="currentColor" fill-opacity=".05"/><path d="M 0 40.0 L 20 42.0 L 40 43.9 L 60 45.4 L 80 46.5 L 100 47.1 L 120 47.2 L 140 46.9 L 160 46.3 L 180 45.6 L 200 44.8 L 220 44.2 L 240 43.9 L 260 43.9 L 280 44.2 L 300 44.8 L 320 45.6 L 340 46.3 L 360 46.9 L 380 47.2 L 400 47.1 L 420 46.5 L 440 45.4 L 460 43.9 L 480 42.0 L 500 40.0 L 520 38.0 L 540 36.1 L 560 34.6 L 580 33.5 L 600 32.9 L 620 32.8 L 640 33.1 L 660 33.7 L 680 34.4 L 700 35.2 L 720 35.8 L 740 36.1 L 760 36.1 L 780 35.8 L 800 35.2 L 820 34.4 L 840 33.7 L 860 33.1 L 880 32.8 L 900 32.9 L 920 33.5 L 940 34.6 L 960 36.1 L 980 38.0 L 1000 40.0 L 1020 42.0 L 1040 43.9 L 1060 45.4 L 1080 46.5 L 1100 47.1 L 1120 47.2 L 1140 46.9 L 1160 46.3 L 1180 45.6 L 1200 44.8 L 1220 44.2 L 1240 43.9 L 1260 43.9 L 1280 44.2 L 1300 44.8 L 1320 45.6 L 1340 46.3 L 1360 46.9 L 1380 47.2 L 1400 47.1 L 1420 46.5 L 1440 45.4 L 1460 43.9 L 1480 42.0 L 1500 40.0 L 1520 38.0 L 1540 36.1 L 1560 34.6 L 1580 33.5 L 1600 32.9 L 1620 32.8 L 1640 33.1 L 1660 33.7 L 1680 34.4 L 1700 35.2 L 1720 35.8 L 1740 36.1 L 1760 36.1 L 1780 35.8 L 1800 35.2 L 1820 34.4 L 1840 33.7 L 1860 33.1 L 1880 32.8 L 1900 32.9 L 1920 33.5 L 1940 34.6 L 1960 36.1 L 1980 38.0 L 2000 40.0" fill="none" stroke="url(#wg0)" stroke-width="1.0" vector-effect="non-scaling-stroke"/></svg></div><div class="wa-l" style="animation-duration:70s;animation-direction:reverse;opacity:0.7"><svg viewBox="0 0 2000 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg1" gradientUnits="userSpaceOnUse" x1="0" x2="500" spreadMethod="repeat"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".5" stop-color="currentColor" stop-opacity="1"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="M 0 106.5 L 20 104.7 L 40 102.3 L 60 100.3 L 80 99.3 L 100 99.5 L 120 100.2 L 140 100.5 L 160 99.6 L 180 97.1 L 200 93.0 L 220 88.3 L 240 84.0 L 260 81.3 L 280 80.8 L 300 82.5 L 320 85.9 L 340 89.8 L 360 93.2 L 380 95.3 L 400 96.0 L 420 95.9 L 440 95.7 L 460 96.3 L 480 98.2 L 500 101.3 L 520 104.8 L 540 107.7 L 560 108.9 L 580 107.9 L 600 104.7 L 620 100.0 L 640 95.1 L 660 91.0 L 680 88.6 L 700 87.9 L 720 88.5 L 740 89.4 L 760 89.9 L 780 89.3 L 800 87.7 L 820 85.7 L 840 84.4 L 860 84.6 L 880 86.8 L 900 90.9 L 920 96.0 L 940 101.1 L 960 104.9 L 980 106.8 L 1000 106.5 L 1020 104.7 L 1040 102.3 L 1060 100.3 L 1080 99.3 L 1100 99.5 L 1120 100.2 L 1140 100.5 L 1160 99.6 L 1180 97.1 L 1200 93.0 L 1220 88.3 L 1240 84.0 L 1260 81.3 L 1280 80.8 L 1300 82.5 L 1320 85.9 L 1340 89.8 L 1360 93.2 L 1380 95.3 L 1400 96.0 L 1420 95.9 L 1440 95.7 L 1460 96.3 L 1480 98.2 L 1500 101.3 L 1520 104.8 L 1540 107.7 L 1560 108.9 L 1580 107.9 L 1600 104.7 L 1620 100.0 L 1640 95.1 L 1660 91.0 L 1680 88.6 L 1700 87.9 L 1720 88.5 L 1740 89.4 L 1760 89.9 L 1780 89.3 L 1800 87.7 L 1820 85.7 L 1840 84.4 L 1860 84.6 L 1880 86.8 L 1900 90.9 L 1920 96.0 L 1940 101.1 L 1960 104.9 L 1980 106.8 L 2000 106.5 V 400 H 0 Z" fill="currentColor" fill-opacity=".05"/><path d="M 0 106.5 L 20 104.7 L 40 102.3 L 60 100.3 L 80 99.3 L 100 99.5 L 120 100.2 L 140 100.5 L 160 99.6 L 180 97.1 L 200 93.0 L 220 88.3 L 240 84.0 L 260 81.3 L 280 80.8 L 300 82.5 L 320 85.9 L 340 89.8 L 360 93.2 L 380 95.3 L 400 96.0 L 420 95.9 L 440 95.7 L 460 96.3 L 480 98.2 L 500 101.3 L 520 104.8 L 540 107.7 L 560 108.9 L 580 107.9 L 600 104.7 L 620 100.0 L 640 95.1 L 660 91.0 L 680 88.6 L 700 87.9 L 720 88.5 L 740 89.4 L 760 89.9 L 780 89.3 L 800 87.7 L 820 85.7 L 840 84.4 L 860 84.6 L 880 86.8 L 900 90.9 L 920 96.0 L 940 101.1 L 960 104.9 L 980 106.8 L 1000 106.5 L 1020 104.7 L 1040 102.3 L 1060 100.3 L 1080 99.3 L 1100 99.5 L 1120 100.2 L 1140 100.5 L 1160 99.6 L 1180 97.1 L 1200 93.0 L 1220 88.3 L 1240 84.0 L 1260 81.3 L 1280 80.8 L 1300 82.5 L 1320 85.9 L 1340 89.8 L 1360 93.2 L 1380 95.3 L 1400 96.0 L 1420 95.9 L 1440 95.7 L 1460 96.3 L 1480 98.2 L 1500 101.3 L 1520 104.8 L 1540 107.7 L 1560 108.9 L 1580 107.9 L 1600 104.7 L 1620 100.0 L 1640 95.1 L 1660 91.0 L 1680 88.6 L 1700 87.9 L 1720 88.5 L 1740 89.4 L 1760 89.9 L 1780 89.3 L 1800 87.7 L 1820 85.7 L 1840 84.4 L 1860 84.6 L 1880 86.8 L 1900 90.9 L 1920 96.0 L 1940 101.1 L 1960 104.9 L 1980 106.8 L 2000 106.5" fill="none" stroke="url(#wg1)" stroke-width="1.35" vector-effect="non-scaling-stroke"/></svg></div><div class="wa-l" style="animation-duration:54s;animation-direction:normal;opacity:0.8"><svg viewBox="0 0 2000 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg2" gradientUnits="userSpaceOnUse" x1="0" x2="250" spreadMethod="repeat"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".5" stop-color="currentColor" stop-opacity="1"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="M 0 164.8 L 20 165.8 L 40 167.3 L 60 168.7 L 80 169.3 L 100 168.6 L 120 166.4 L 140 162.9 L 160 158.5 L 180 154.1 L 200 150.2 L 220 147.5 L 240 146.4 L 260 146.8 L 280 148.3 L 300 150.3 L 320 152.1 L 340 153.1 L 360 152.9 L 380 151.5 L 400 149.2 L 420 146.5 L 440 144.3 L 460 143.1 L 480 143.5 L 500 145.4 L 520 148.7 L 540 152.8 L 560 157.1 L 580 160.7 L 600 163.1 L 620 164.1 L 640 163.9 L 660 162.8 L 680 161.5 L 700 160.7 L 720 160.9 L 740 162.5 L 760 165.3 L 780 168.9 L 800 172.8 L 820 176.0 L 840 178.1 L 860 178.6 L 880 177.5 L 900 175.0 L 920 171.9 L 940 168.7 L 960 166.2 L 980 164.9 L 1000 164.8 L 1020 165.8 L 1040 167.3 L 1060 168.7 L 1080 169.3 L 1100 168.6 L 1120 166.4 L 1140 162.9 L 1160 158.5 L 1180 154.1 L 1200 150.2 L 1220 147.5 L 1240 146.4 L 1260 146.8 L 1280 148.3 L 1300 150.3 L 1320 152.1 L 1340 153.1 L 1360 152.9 L 1380 151.5 L 1400 149.2 L 1420 146.5 L 1440 144.3 L 1460 143.1 L 1480 143.5 L 1500 145.4 L 1520 148.7 L 1540 152.8 L 1560 157.1 L 1580 160.7 L 1600 163.1 L 1620 164.1 L 1640 163.9 L 1660 162.8 L 1680 161.5 L 1700 160.7 L 1720 160.9 L 1740 162.5 L 1760 165.3 L 1780 168.9 L 1800 172.8 L 1820 176.0 L 1840 178.1 L 1860 178.6 L 1880 177.5 L 1900 175.0 L 1920 171.9 L 1940 168.7 L 1960 166.2 L 1980 164.9 L 2000 164.8 V 400 H 0 Z" fill="currentColor" fill-opacity=".05"/><path d="M 0 164.8 L 20 165.8 L 40 167.3 L 60 168.7 L 80 169.3 L 100 168.6 L 120 166.4 L 140 162.9 L 160 158.5 L 180 154.1 L 200 150.2 L 220 147.5 L 240 146.4 L 260 146.8 L 280 148.3 L 300 150.3 L 320 152.1 L 340 153.1 L 360 152.9 L 380 151.5 L 400 149.2 L 420 146.5 L 440 144.3 L 460 143.1 L 480 143.5 L 500 145.4 L 520 148.7 L 540 152.8 L 560 157.1 L 580 160.7 L 600 163.1 L 620 164.1 L 640 163.9 L 660 162.8 L 680 161.5 L 700 160.7 L 720 160.9 L 740 162.5 L 760 165.3 L 780 168.9 L 800 172.8 L 820 176.0 L 840 178.1 L 860 178.6 L 880 177.5 L 900 175.0 L 920 171.9 L 940 168.7 L 960 166.2 L 980 164.9 L 1000 164.8 L 1020 165.8 L 1040 167.3 L 1060 168.7 L 1080 169.3 L 1100 168.6 L 1120 166.4 L 1140 162.9 L 1160 158.5 L 1180 154.1 L 1200 150.2 L 1220 147.5 L 1240 146.4 L 1260 146.8 L 1280 148.3 L 1300 150.3 L 1320 152.1 L 1340 153.1 L 1360 152.9 L 1380 151.5 L 1400 149.2 L 1420 146.5 L 1440 144.3 L 1460 143.1 L 1480 143.5 L 1500 145.4 L 1520 148.7 L 1540 152.8 L 1560 157.1 L 1580 160.7 L 1600 163.1 L 1620 164.1 L 1640 163.9 L 1660 162.8 L 1680 161.5 L 1700 160.7 L 1720 160.9 L 1740 162.5 L 1760 165.3 L 1780 168.9 L 1800 172.8 L 1820 176.0 L 1840 178.1 L 1860 178.6 L 1880 177.5 L 1900 175.0 L 1920 171.9 L 1940 168.7 L 1960 166.2 L 1980 164.9 L 2000 164.8" fill="none" stroke="url(#wg2)" stroke-width="1.7" vector-effect="non-scaling-stroke"/></svg></div><div class="wa-l" style="animation-duration:44s;animation-direction:reverse;opacity:0.9"><svg viewBox="0 0 2000 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg3" gradientUnits="userSpaceOnUse" x1="0" x2="500" spreadMethod="repeat"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".5" stop-color="currentColor" stop-opacity="1"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="M 0 252.5 L 20 254.6 L 40 255.0 L 60 253.7 L 80 251.0 L 100 247.3 L 120 243.1 L 140 238.6 L 160 234.5 L 180 231.0 L 200 228.2 L 220 226.3 L 240 225.2 L 260 224.9 L 280 225.0 L 300 225.5 L 320 226.0 L 340 226.6 L 360 227.2 L 380 227.8 L 400 228.5 L 420 229.5 L 440 230.8 L 460 232.7 L 480 235.1 L 500 238.1 L 520 241.4 L 540 244.9 L 560 248.1 L 580 250.7 L 600 252.3 L 620 252.7 L 640 251.5 L 660 248.9 L 680 244.8 L 700 239.5 L 720 233.5 L 740 227.4 L 760 221.6 L 780 216.8 L 800 213.5 L 820 212.0 L 840 212.4 L 860 214.9 L 880 219.1 L 900 224.6 L 920 230.9 L 940 237.5 L 960 243.6 L 980 248.7 L 1000 252.5 L 1020 254.6 L 1040 255.0 L 1060 253.7 L 1080 251.0 L 1100 247.3 L 1120 243.1 L 1140 238.6 L 1160 234.5 L 1180 231.0 L 1200 228.2 L 1220 226.3 L 1240 225.2 L 1260 224.9 L 1280 225.0 L 1300 225.5 L 1320 226.0 L 1340 226.6 L 1360 227.2 L 1380 227.8 L 1400 228.5 L 1420 229.5 L 1440 230.8 L 1460 232.7 L 1480 235.1 L 1500 238.1 L 1520 241.4 L 1540 244.9 L 1560 248.1 L 1580 250.7 L 1600 252.3 L 1620 252.7 L 1640 251.5 L 1660 248.9 L 1680 244.8 L 1700 239.5 L 1720 233.5 L 1740 227.4 L 1760 221.6 L 1780 216.8 L 1800 213.5 L 1820 212.0 L 1840 212.4 L 1860 214.9 L 1880 219.1 L 1900 224.6 L 1920 230.9 L 1940 237.5 L 1960 243.6 L 1980 248.7 L 2000 252.5 V 400 H 0 Z" fill="currentColor" fill-opacity=".05"/><path d="M 0 252.5 L 20 254.6 L 40 255.0 L 60 253.7 L 80 251.0 L 100 247.3 L 120 243.1 L 140 238.6 L 160 234.5 L 180 231.0 L 200 228.2 L 220 226.3 L 240 225.2 L 260 224.9 L 280 225.0 L 300 225.5 L 320 226.0 L 340 226.6 L 360 227.2 L 380 227.8 L 400 228.5 L 420 229.5 L 440 230.8 L 460 232.7 L 480 235.1 L 500 238.1 L 520 241.4 L 540 244.9 L 560 248.1 L 580 250.7 L 600 252.3 L 620 252.7 L 640 251.5 L 660 248.9 L 680 244.8 L 700 239.5 L 720 233.5 L 740 227.4 L 760 221.6 L 780 216.8 L 800 213.5 L 820 212.0 L 840 212.4 L 860 214.9 L 880 219.1 L 900 224.6 L 920 230.9 L 940 237.5 L 960 243.6 L 980 248.7 L 1000 252.5 L 1020 254.6 L 1040 255.0 L 1060 253.7 L 1080 251.0 L 1100 247.3 L 1120 243.1 L 1140 238.6 L 1160 234.5 L 1180 231.0 L 1200 228.2 L 1220 226.3 L 1240 225.2 L 1260 224.9 L 1280 225.0 L 1300 225.5 L 1320 226.0 L 1340 226.6 L 1360 227.2 L 1380 227.8 L 1400 228.5 L 1420 229.5 L 1440 230.8 L 1460 232.7 L 1480 235.1 L 1500 238.1 L 1520 241.4 L 1540 244.9 L 1560 248.1 L 1580 250.7 L 1600 252.3 L 1620 252.7 L 1640 251.5 L 1660 248.9 L 1680 244.8 L 1700 239.5 L 1720 233.5 L 1740 227.4 L 1760 221.6 L 1780 216.8 L 1800 213.5 L 1820 212.0 L 1840 212.4 L 1860 214.9 L 1880 219.1 L 1900 224.6 L 1920 230.9 L 1940 237.5 L 1960 243.6 L 1980 248.7 L 2000 252.5" fill="none" stroke="url(#wg3)" stroke-width="2.05" vector-effect="non-scaling-stroke"/></svg></div><div class="wa-l" style="animation-duration:36s;animation-direction:normal;opacity:1"><svg viewBox="0 0 2000 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg4" gradientUnits="userSpaceOnUse" x1="0" x2="1000" spreadMethod="repeat"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".5" stop-color="currentColor" stop-opacity="1"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="M 0 330.4 L 20 329.0 L 40 327.8 L 60 327.0 L 80 326.4 L 100 326.0 L 120 325.8 L 140 325.7 L 160 325.6 L 180 325.3 L 200 324.8 L 220 324.0 L 240 322.8 L 260 321.1 L 280 319.1 L 300 316.6 L 320 313.8 L 340 310.7 L 360 307.5 L 380 304.3 L 400 301.1 L 420 298.3 L 440 295.9 L 460 294.1 L 480 293.0 L 500 292.6 L 520 293.1 L 540 294.4 L 560 296.5 L 580 299.4 L 600 303.0 L 620 307.1 L 640 311.5 L 660 316.2 L 680 320.9 L 700 325.4 L 720 329.6 L 740 333.3 L 760 336.4 L 780 338.9 L 800 340.6 L 820 341.6 L 840 341.9 L 860 341.6 L 880 340.7 L 900 339.4 L 920 337.7 L 940 335.9 L 960 334.0 L 980 332.1 L 1000 330.4 L 1020 329.0 L 1040 327.8 L 1060 327.0 L 1080 326.4 L 1100 326.0 L 1120 325.8 L 1140 325.7 L 1160 325.6 L 1180 325.3 L 1200 324.8 L 1220 324.0 L 1240 322.8 L 1260 321.1 L 1280 319.1 L 1300 316.6 L 1320 313.8 L 1340 310.7 L 1360 307.5 L 1380 304.3 L 1400 301.1 L 1420 298.3 L 1440 295.9 L 1460 294.1 L 1480 293.0 L 1500 292.6 L 1520 293.1 L 1540 294.4 L 1560 296.5 L 1580 299.4 L 1600 303.0 L 1620 307.1 L 1640 311.5 L 1660 316.2 L 1680 320.9 L 1700 325.4 L 1720 329.6 L 1740 333.3 L 1760 336.4 L 1780 338.9 L 1800 340.6 L 1820 341.6 L 1840 341.9 L 1860 341.6 L 1880 340.7 L 1900 339.4 L 1920 337.7 L 1940 335.9 L 1960 334.0 L 1980 332.1 L 2000 330.4 V 400 H 0 Z" fill="currentColor" fill-opacity=".05"/><path d="M 0 330.4 L 20 329.0 L 40 327.8 L 60 327.0 L 80 326.4 L 100 326.0 L 120 325.8 L 140 325.7 L 160 325.6 L 180 325.3 L 200 324.8 L 220 324.0 L 240 322.8 L 260 321.1 L 280 319.1 L 300 316.6 L 320 313.8 L 340 310.7 L 360 307.5 L 380 304.3 L 400 301.1 L 420 298.3 L 440 295.9 L 460 294.1 L 480 293.0 L 500 292.6 L 520 293.1 L 540 294.4 L 560 296.5 L 580 299.4 L 600 303.0 L 620 307.1 L 640 311.5 L 660 316.2 L 680 320.9 L 700 325.4 L 720 329.6 L 740 333.3 L 760 336.4 L 780 338.9 L 800 340.6 L 820 341.6 L 840 341.9 L 860 341.6 L 880 340.7 L 900 339.4 L 920 337.7 L 940 335.9 L 960 334.0 L 980 332.1 L 1000 330.4 L 1020 329.0 L 1040 327.8 L 1060 327.0 L 1080 326.4 L 1100 326.0 L 1120 325.8 L 1140 325.7 L 1160 325.6 L 1180 325.3 L 1200 324.8 L 1220 324.0 L 1240 322.8 L 1260 321.1 L 1280 319.1 L 1300 316.6 L 1320 313.8 L 1340 310.7 L 1360 307.5 L 1380 304.3 L 1400 301.1 L 1420 298.3 L 1440 295.9 L 1460 294.1 L 1480 293.0 L 1500 292.6 L 1520 293.1 L 1540 294.4 L 1560 296.5 L 1580 299.4 L 1600 303.0 L 1620 307.1 L 1640 311.5 L 1660 316.2 L 1680 320.9 L 1700 325.4 L 1720 329.6 L 1740 333.3 L 1760 336.4 L 1780 338.9 L 1800 340.6 L 1820 341.6 L 1840 341.9 L 1860 341.6 L 1880 340.7 L 1900 339.4 L 1920 337.7 L 1940 335.9 L 1960 334.0 L 1980 332.1 L 2000 330.4" fill="none" stroke="url(#wg4)" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg></div><i class="wa-ring" style="left:22%;top:62%"></i><i class="wa-ring" style="left:71%;top:78%"></i><i class="wa-ring" style="left:46%;top:90%"></i></div>
+
+  <svg class="hb-arc" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path class="line" pathLength="1" d="M -200 270 Q 800 -120 1800 270"/></svg>
+  <div class="hb-sun" aria-hidden="true"></div><p class="hb-comet" aria-hidden="true">Hear Jesus in His&nbsp;Word.</p>
+  <div class="hx-bar">
+    <div class="hb-brand"><a class="logo-link" href="/"><img class="logo" src="/assets/img/logo-primary-light-tm.png" alt="Prothesis" width="2483" height="335"></a><a class="hx-story" href="/"><span class="hs-ch" aria-hidden="true">«</span>The Story</a></div>
+    <nav class="hb-nav" aria-label="Site">
+      <a href="/dovespath/" aria-current="page"><img class="nav" src="/assets/img/app/doves-path-wordmark.svg" alt="Dove’s Path"><img class="lin" src="/assets/img/app/doves-path-wordmark-linen.svg" alt=""></a>
+      <a href="/about">About</a>
+    </nav>
   </div>
-  <svg class="dp-sky" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <path d="M 0 0 H 1600 V 200 A 3250 3250 0 0 0 0 200 Z" fill="#101B23"/>
-  </svg>
-  <svg class="firmament dp-horizon" data-horizon data-r="3250" data-cy="3350" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="fg-halo" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
-      <filter id="fg-glow" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter>
-    </defs>
-    <path d="M 0 200 A 3250 3250 0 0 1 1600 200" fill="none" stroke="#e8d59a" stroke-width="18" stroke-opacity=".2" filter="url(#fg-halo)"/>
-    <path d="M 0 200 A 3250 3250 0 0 1 1600 200" fill="none" stroke="#d6ba6b" stroke-width="4" stroke-opacity=".7" filter="url(#fg-glow)"/>
-    <path d="M 0 200 A 3250 3250 0 0 1 1600 200" fill="none" stroke="#b08a34" stroke-width="1.5"/>
-  </svg>
-  <svg class="firmament-glint" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="fg-glint" gradientUnits="userSpaceOnUse" x1="700" y1="0" x2="900" y2="0">
-        <stop offset="0" stop-color="#f2cc52" stop-opacity="0"/>
-        <stop offset=".28" stop-color="#f2cc52" stop-opacity=".5"/>
-        <stop offset=".5" stop-color="#fff5c8" stop-opacity="1"/>
-        <stop offset=".72" stop-color="#f2cc52" stop-opacity=".5"/>
-        <stop offset="1" stop-color="#f2cc52" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <g class="glint">
-      <path d="M 700 101.54 A 3250 3250 0 0 1 900 101.54" fill="none" stroke="url(#fg-glint)" stroke-width="5" stroke-opacity=".25"/>
-      <path d="M 700 101.54 A 3250 3250 0 0 1 900 101.54" fill="none" stroke="url(#fg-glint)" stroke-width="1.8"/>
-    </g>
-  </svg>
-</header>
-<main class="page">
-  <div class="dp-top">
-    <img class="dp-icon r" src="/assets/img/app/dovespath-icon.png" alt="The Dove’s Path app icon" width="360" height="360">
-    <h1 class="r s1 dp-wordmark"><img src="/assets/img/app/doves-path-wordmark.svg" alt="Dove’s Path" width="1849" height="243"><span class="tm" aria-label="trademark">™</span></h1>
-    <p class="dp-lines">
-      <span class="r s2">Hear Jesus in <em>His Word</em>.</span>
-      <span class="r s3">Hold on to what <em>He speaks<br class="dp-br"> to you</em>.</span>
-      <span class="r s4">In your life &amp;&nbsp;in your work.</span>
-    </p>
-    <a class="story-link r s4" href="/" onclick="try{sessionStorage.fromDp=1}catch(e){}"><span class="chev" aria-hidden="true">«</span> Back to the story <span class="chev" aria-hidden="true">«</span></a>
+  <div class="hb-in">
+    <div class="hb-l"><h1>Hear Jesus<br class="dk"> in His&nbsp;Word.</h1>
+      <div class="hb-row" role="tablist" aria-label="One day">
+        <button class="hb-tab" data-t="m" role="tab"><b>Morning</b><span>Listen.</span></button>
+        <button class="hb-tab" data-t="d" role="tab"><b>Day</b><span>Keep.</span></button>
+        <button class="hb-tab" data-t="e" role="tab"><b>Evening</b><span>Return.</span></button>
+      </div>
+      <p class="hb-cap" aria-hidden="true"></p>
+      <div class="hb-caps" aria-hidden="true"><span data-t="m">Listen.</span><span data-t="d">Keep.</span><span data-t="e">Return.</span></div></div>
+    <div class="hb-c">
+      <div class="hx-mark"><img class="i" src="/assets/img/app/dovespath-icon.png" alt=""><img class="w nav" src="/assets/img/app/doves-path-wordmark.svg" alt="Dove’s Path"><img class="w lin" src="/assets/img/app/doves-path-wordmark-linen.svg" alt=""><span class="hb-tl">Carry the Word into the day</span></div>
+      <p class="hb-tag hb-move"><span data-t="m">Hear one passage, slowly.</span><span data-t="d">Turn it over, &amp; find more treasures in&nbsp;it.</span><span data-t="e">Bring the day back to Him.</span></p>
+      <div class="hx-phone"><span class="hx-screen" role="img" aria-label="Dove’s Path on a phone through one day: a passage read aloud in the morning, a thought kept during the day, the passage again in the evening with what was marked">
+        <video data-t="m" aria-label="Morning in Dove’s Path: The Passage read aloud, a phrase marked, and a line written in Your Words" src="/assets/video/morning.mp4" poster="/assets/video/morning-poster.webp" muted playsinline preload="auto"></video>
+        <video data-t="d" aria-label="Day in Dove’s Path: a line jotted in Ponder and kept for the day" src="/assets/video/day.mp4" muted playsinline preload="auto"></video>
+        <video data-t="e" aria-label="Evening in Dove’s Path: Reflect, with Recollect and the jots held from the day" src="/assets/video/evening-reflect.mp4" poster="/assets/img/app/evening-reflect-poster.webp" muted playsinline preload="none"></video>
+        <span class="hv-home m"><img class="base" src="/assets/img/app/hero/home-morning.webp" alt="Dove’s Path home screen in the morning: Good morning, with today’s passage, Psalm 23, and the path to Lectio Table, Ponder and Reflect"><img class="lit m" src="/assets/img/app/hero/home-morning.webp" alt=""></span><span class="hv-home d"><img class="base" src="/assets/img/app/hero/home-day.webp" alt="Dove’s Path home screen during the day: Good day, with Psalm 23 and the path to Lectio Table, Ponder and Reflect"><img class="lit d" src="/assets/img/app/hero/home-day.webp" alt=""></span><span class="hv-home e"><img class="base" src="/assets/img/app/hero/home-evening.webp" alt="Dove’s Path home screen in the evening: Good evening, with Psalm 23 and the path to Reflect"><img class="lit e" src="/assets/img/app/hero/home-evening.webp" alt=""></span><span class="hv-home n"><img class="base" src="/assets/img/app/hero/home-night.webp" alt="Dove’s Path home screen at night: Good night, the day laid down"><img class="lit n" src="/assets/img/app/hero/home-night.webp" alt=""></span>
+        <span class="hv-veil"><img src="/assets/img/app/hero/launch-lockup.png" alt=""></span>
+        <span class="hv-launch"><img src="/assets/img/app/hero/launch-lockup.png" alt="Dove’s Path"></span>
+        <i class="hv-ring"></i>
+      </span></div>
+
+    </div>
+    <div class="hb-r">
+      <p class="hb-hold">Hold on to what<br> He speaks to&nbsp;you.</p>
+      <a class="hx-go" href="#beta"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sign up for the Beta <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="hb-os"><span><svg viewBox="0 0 11 17" aria-hidden="true"><rect x=".75" y=".75" width="9.5" height="15.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3.6" y="2.2" width="3.8" height="1.3" rx=".65" fill="currentColor"/></svg>iPhone</span><span><svg viewBox="0 0 11 17" aria-hidden="true"><rect x=".75" y=".75" width="9.5" height="15.5" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="2.85" r=".8" fill="currentColor"/></svg>Android™</span></div>
+    </div>
   </div>
-</main>
 </div>
+
+<script>
+(function(){
+var h=document.querySelector('.hb'),V=h.getAttribute('data-v'),order=['m','d','e'],vids={},tabs={},cap=h.querySelector('.hb-cap'),
+    scr=h.querySelector('.hx-screen'),ring=h.querySelector('.hv-ring'),sun=h.querySelector('.hb-sun'),line=h.querySelector('.hb-arc .line'),
+    dust=h.querySelector('.hb-arc .dust'),fe=h.querySelector('.fe'),rb=h.querySelector('.rb'),
+    still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The arc, in the 1600 x 900 space the drawing uses: it crests above the phone, so the sun is never behind it.
+var P0=[-200,270],PC=[800,-120],P2=[1800,270];
+function arc(t){var a=(1-t)*(1-t),b=2*(1-t)*t,c=t*t;return[a*P0[0]+b*PC[0]+c*P2[0],a*P0[1]+b*PC[1]+c*P2[1]]}
+function tan(t){return[2*(1-t)*(PC[0]-P0[0])+2*t*(P2[0]-PC[0]),2*(1-t)*(PC[1]-P0[1])+2*t*(P2[1]-PC[1])]}
+var SUN={v:.08,m:.14,d:.5,e:.86},FEA={v:.06,m:.24,d:.64,e:.975};
+var sunT=SUN.v,sunTo=SUN.v,feT=0,feTo=FEA.v,gather=0,gatherTo=0,W=1,H=1,t0=performance.now();
+function size(){W=h.clientWidth;H=h.clientHeight}
+addEventListener('resize',size);size();
+function ease(cur,to,rate,dt){return cur+(to-cur)*Math.min(1,dt*rate)}
+var last=t0;
+function frame(now){
+  var dt=Math.min(.05,(now-last)/1000),time=(now-t0)/1000;last=now;
+  sunT=ease(sunT,sunTo,1.1,dt);
+  var VW=Math.max(W,1100),lo=((44-(W-VW)/2)/VW*1600+200)/2000,k=Math.min(1,(.5-lo)/.36),p=arc(.5+(sunT-.5)*k);var SV=h.querySelector('.hb-arc'),M=SV&&SV.getScreenCTM(),hr=h.getBoundingClientRect();if(M){var q=SV.createSVGPoint();q.x=p[0];q.y=p[1];q=q.matrixTransform(M);sun.style.transform='translate('+(q.x-hr.left)+'px,'+(q.y-hr.top)+'px)'}else sun.style.transform='translate('+((W-VW)/2+p[0]/1600*VW)+'px,'+(p[1]/900*H)+'px)';
+  if(fe){feT=ease(feT,feTo,.55,dt);
+    var q=arc(feT),g=tan(feT),ang=Math.atan2(g[1]/900*H,g[0]/1600*W)*180/Math.PI,
+        sway=Math.sin(time*1.25)*11+Math.sin(time*.53)*6,bob=Math.sin(time*.9)*9;
+    fe.style.transform='translate('+(q[0]/1600*W)+'px,'+(q[1]/900*H-18+bob)+'px) rotate('+(ang*.55+sway)+'deg)';
+    var back=Math.max(0,feT-.012);line.style.strokeDashoffset=1-back;if(dust)dust.style.strokeDashoffset=1-back}
+  if(rb){gather=ease(gather,gatherTo,.5,dt);
+    var e=gather*gather*(3-2*gather),paths=rb.querySelectorAll('path'),offs=[0,.9,-.8,0];
+    for(var k=0;k<paths.length;k++){var d='',N=64;
+      for(var i=0;i<=N;i++){var u=i/N,a=arc(u),ph=offs[k],
+          wx=-120+1840*u+40*Math.sin(time*.21+u*3+ph),
+          wy=470+190*Math.sin(u*4.6+time*.27+ph)+95*Math.sin(u*10.5-time*.38+ph*2)+70*Math.sin(time*.16+u*1.7),
+          br=(5+ph*4)*Math.sin(u*8+time*.7+ph)*e,          // once gathered it still breathes a little
+          x=wx+(a[0]-wx)*e,y=wy+(a[1]-wy)*e+br;
+        d+=(i?' L ':'M ')+x.toFixed(1)+' '+y.toFixed(1)}
+      paths[k].setAttribute('d',d)}}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+[].forEach.call(h.querySelectorAll('video'),function(v){vids[v.dataset.t]=v;v.addEventListener('ended',function(){if(h.dataset.t===v.dataset.t)close(v.dataset.t)})});
+[].forEach.call(h.querySelectorAll('.hb-tab'),function(b){(tabs[b.dataset.t]=tabs[b.dataset.t]||[]).push(b);b.addEventListener('click',function(){go(b.dataset.t)})});
+var timers=[];function later(f,ms){timers.push(setTimeout(f,ms))}function clear(){timers.forEach(clearTimeout);timers=[]}
+// One part of the day: the home screen lights that part, then the phone opens into it.
+function go(t){clear();h.dataset.t=t;sunTo=SUN[t];feTo=FEA[t];gatherTo=1;scr.classList.remove('open');
+  order.forEach(function(k){tabs[k].forEach(function(x){x.classList.toggle('on',k===t)});[].forEach.call(h.querySelectorAll('.hb-caps span,.hb-move span'),function(x){x.classList.toggle('on',x.dataset.t===t)});vids[k].classList.toggle('on',k===t);vids[k].pause()});
+  cap.textContent=tabs[t][0].querySelector('span').textContent;
+  scr.classList.remove('boot');var boot=t==='m'?(still?300:1900):0;
+  if(boot){scr.classList.add('boot');later(function(){scr.classList.remove('boot')},boot)}
+  scr.classList.remove('night');
+  later(function(){ring.classList.remove('go');void ring.offsetWidth;ring.classList.add('go')},boot+(still?50:1500));
+  later(function(){scr.classList.add('open');vids[t].currentTime=0;var p=vids[t].play();if(p&&p.catch)p.catch(function(){})},boot+(still?100:2300))}
+function close(t){scr.classList.remove('open');if(t==='e'){scr.classList.add('night');return}later(function(){go(order[(order.indexOf(t)+1)%3])},1500)}
+// The veil: dark, only the phone glowing, then dawn.
+later(function(){go('m')},still?200:2600);
+})();
+</script>
 <section class="dp-practice ground-river" data-settle="The practice">
   <span class="vh" role="img" aria-label="Painting, “Ezekiel 47 walking through the water, the Word” by Yudianto Prabowo: a boy in a red shirt stands waist-deep in a wide blue river"></span>
   <div class="dp-practice-in">
-    <p class="kick r"><b>Lectio Divina</b><br>an old practice of&nbsp;the&nbsp;church</p>
-    <p class="dp-big r s1">Dove’s Path walks you through it.</p>
+    <p class="kick r"><b>Lectio Divina</b><br>a treasured way of reading Scripture,<br>waiting to be discovered</p>
+    <p class="dp-big r s1"><img class="dp-wm" src="/assets/img/app/doves-path-wordmark-linen.svg" alt="Dove’s Path"><span class="dp-line">opens it up, one&nbsp;passage at&nbsp;a&nbsp;time.</span></p>
     <p class="dp-big dp-gold r s2">The Holy Spirit does the speaking.</p>
     </div>
   <p class="dp-credit">Painting: Yudianto Prabowo</p>
 </section>
 <section class="ch-app dp-cards" data-settle="Morning to evening">
+  <p class="hb-alive">God’s Word with you,<br>morning to&nbsp;evening.</p>
   <div class="cards-wrap" data-cards>
     <div class="cards-stage">
       <div class="cards-pin">
@@ -226,17 +596,16 @@ addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentE
     <article class="card" tabindex="-1" data-flow="morning" data-video="/assets/video/morning.mp4" data-poster="/assets/video/morning-poster.webp" data-len="12" data-video-alt="The passage read aloud, a phrase marked, and a line written">
       <p class="card-kicker">Morning</p>
       <h3 class="card-head">Hear one passage, slowly.</h3>
-      <p class="card-sub">Simple, open steps guide you deeper into one passage, about 15&nbsp;minutes, as you learn His&nbsp;voice.</p>
-      <div class="card-phone"><img src="/assets/img/app/morning-01.webp" alt="Dove’s Path in the morning: the table of seven short steps" width="780" height="1688" loading="lazy" decoding="async"></div>
+      <p class="card-sub">Simple, open steps, about 15&nbsp;minutes, as you learn His&nbsp;voice.</p>
+      <div class="card-phone"><img src="/assets/img/app/morning-02.webp" alt="Dove’s Path in the morning: the passage read aloud, one verse at a time" width="780" height="1688" loading="lazy" decoding="async"></div>
       <div class="flow" aria-label="Morning, screen by screen">
-        <img src="/assets/img/app/morning-01.webp" alt="The morning table of seven short steps" width="780" height="1688" loading="lazy" decoding="async">
         <img src="/assets/img/app/morning-02.webp" alt="The passage read aloud, one verse at a time" width="780" height="1688" loading="lazy" decoding="async">
         <img src="/assets/img/app/morning-03.webp" alt="Your own words on the passage" width="780" height="1688" loading="lazy" decoding="async">
       </div>
     </article>
     <article class="card" tabindex="-1" data-flow="day" data-video="/assets/video/day.mp4" data-poster="/assets/video/day-poster.webp" data-len="6" data-video-alt="A line jotted during the day and kept under Pondered today">
       <p class="card-kicker">Day</p>
-      <h3 class="card-head">Carry what you heard into the working day.</h3>
+      <h3 class="card-head">Turn it over, &amp; find more treasures in&nbsp;it.</h3>
       <div class="card-phone"><img src="/assets/img/app/day-01.webp" alt="Dove’s Path during the day: Ponder, with the morning’s thread &amp; hold verse" width="1200" height="2609" loading="lazy" decoding="async"></div>
       <div class="flow" aria-label="Day, screen by screen">
         <img src="/assets/img/app/day-01.webp" alt="Ponder: the morning’s thread and hold verse, Psalm 23:2, above a thought kept during the day" width="1200" height="2609" loading="lazy" decoding="async">
@@ -255,7 +624,7 @@ addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentE
         <img src="/assets/img/app/bible-highlight.webp" alt="The highlighter’s card: each mark keeps the colour of where you made it, Read, Reflect or Respond at the Lectio Table, or the Bible" width="1200" height="2609" loading="lazy" decoding="async">
       </div>
     </article>
-    <article class="card" tabindex="-1" data-flow="evening" data-video="/assets/video/evening.mp4" data-poster="/assets/video/evening-poster.webp" data-len="13" data-video-alt="Reflect: the evening cards, Recollect, then the jots held from the day">
+    <article class="card" tabindex="-1" data-flow="evening" data-video="/assets/video/evening-reflect.mp4" data-poster="/assets/img/app/evening-reflect-poster.webp" data-len="8" data-video-alt="Reflect: Recollect brings back the morning, then the jots held from the day">
       <p class="card-kicker">Evening</p>
       <h3 class="card-head">Bring the day back to Him.</h3>
       <div class="card-phone"><img src="/assets/img/app/evening-01.webp" alt="Dove’s Path in the evening: Recollect, the morning’s thread &amp; verse brought back" width="780" height="1688" loading="lazy" decoding="async"></div>
@@ -283,7 +652,7 @@ addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentE
 <div class="dp-ch dp-ch-keeps" data-settle="What it keeps">
 <main class="page dp-rest">
   <section class="keeps">
-    <h2>What it keeps &amp;&nbsp;what it doesn’t</h2>
+    <style>.kbr{display:inline}@media(max-width:860px){.kbr{display:block;height:0}}</style><h2>What it keeps &amp;<span class="kbr">&nbsp;</span>what it doesn’t</h2>
     <p>No ads. No feed. No streaks.<br>Nothing is counted. No one is keeping score. <b>Jesus</b> is keeping you.</p>
     <p>What you write stays on your phone. You can back it up to your own Dropbox, &amp;&nbsp;export it any time.</p>
     <p class="small"><a href="/dovespath/privacy">How Dove’s Path handles your records</a></p>
@@ -292,9 +661,9 @@ addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentE
 </div>
 <div class="dp-ch dp-ch4" data-settle="The Beta">
 <main class="page dp-rest">
-  <section class="beta">
+  <section class="beta" id="beta">
     <h2>The Beta</h2>
-    <p>The Beta is with Apple for review now. Leave your email &amp;&nbsp;we’ll invite you a few at a time, as places open.</p>
+    <p>The Beta is open, in small waves. Leave your email, &amp;&nbsp;we’ll invite you in the next one. The Beta is&nbsp;free.</p>
     <form class="join" action="https://prothesis-waitlist.prothesis.workers.dev/subscribe" method="post">
       <fieldset class="join-phone">
         <legend>Which phone do you use?</legend>
@@ -588,8 +957,21 @@ Promise.all(waits).then(rise,rise);setTimeout(rise,1200);})();
 <script src="/cards.js" defer></script>
 <script src="/screen-dates.js" defer></script>
 <script src="/scroll-settle.js" defer></script>
-<script src="/waitlist.js" defer></script>
 <script src="/watch.js" defer></script>
+<script src="/waitlist.js" defer></script>
 <script src="/totop.js" defer></script>
+<script>
+(function(){
+// Desktop: the headline shows at the top at night, then fades and shrinks away as morning comes;
+// the left headline arrives the way "Hold on to what He speaks to you." does (Albert, 2026-12-12)
+var h=document.querySelector('.hb'),c=h&&h.querySelector('.hb-comet');
+if(!c||!matchMedia('(min-width:861px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches||!c.animate){if(c)c.remove();return}
+var done=false;
+function off(){if(done)return;done=true;
+  c.animate([{opacity:getComputedStyle(c).opacity,transform:'translateX(-50%) scale(1)'},{opacity:0,transform:'translateX(-50%) scale(.55)'}],
+    {duration:1200,easing:'ease-in',fill:'forwards'}).onfinish=function(){c.remove()}}
+new MutationObserver(function(){if(h.dataset.t!=='v')off()}).observe(h,{attributes:true,attributeFilter:['data-t']});
+})();
+</script>
 </body>
 </html>
