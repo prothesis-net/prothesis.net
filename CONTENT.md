@@ -1,5 +1,7 @@
 # prothesis.net — page content (v3, 2026-10-20)
 
+> **Changed 2026-12-15 (Albert's rulings):** the site writes "and", never "&", and shows no em-dashes in page text (code comments aside). Home title: *Prothesis: Hear God in His Word, with the Dove’s Path App*; About title uses an en dash. Where this file or `CONTENT.md` still says to keep "&" or shows an em-dash in page wording, the pages are right and this note wins. Record: `marketing/website/ampersand-to-and-2026-12-15/README.md` in the Prothesis repo.
+
 Build the pages from this text exactly. Do not rewrite, shorten, reorder or "improve" any sentence. These are Albert's words as he left them in the v3 layout decks on 2026-10-20 (desktop and mobile agree; where line breaks differ, they are layout only).
 
 **How to read this file.**

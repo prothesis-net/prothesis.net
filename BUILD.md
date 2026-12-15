@@ -1,5 +1,7 @@
 # How to build prothesis.net (v3 — the scrolling story)
 
+> **Changed 2026-12-15 (Albert's rulings):** the site writes "and", never "&", and shows no em-dashes in page text (code comments aside). Home title: *Prothesis: Hear God in His Word, with the Dove’s Path App*; About title uses an en dash. Where this file or `CONTENT.md` still says to keep "&" or shows an em-dash in page wording, the pages are right and this note wins. Record: `marketing/website/ampersand-to-and-2026-12-15/README.md` in the Prothesis repo.
+
 A small static site for Prothesis LLC, published with GitHub Pages from this repository's `main` branch, root folder. The home page is a **scrolling story of ten chapters, each at least a screen tall**, each its own colour, with text centred and big, and lines that rise gently into place as you scroll. There is also a privacy page and a not-found page. The words are in `CONTENT.md` and are final; this file says how to build them.
 
 ## Files

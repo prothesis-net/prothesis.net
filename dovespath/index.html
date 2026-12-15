@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dove’s Path – Prothesis</title>
 <meta property="og:title" content="Dove’s Path, Hear Jesus in His Word">
-<meta property="og:description" content="Hear Jesus in His Word. Hold on to what He speaks to you. In your life &amp; in your work.">
+<meta property="og:description" content="Hear Jesus in His Word. Hold on to what He speaks to you. In your life and in your work.">
 <meta property="og:image" content="https://prothesis.net/assets/img/og-dovespath.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 // Arriving through the arc transition, the crossfade is the one motion: the first screen stands in place rather than rising under it (Safari showed it settled, then dropped it mid-rise; Albert, 2026-12-04).
 addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('arrived')});</script>
 <style>
-/* Arc transition to the Dove's Path page (mockup 2026-11-24, not approved): the gold arc carries you across. */
+/* Arc transition to the Dove's Path page (2026-11-24): the gold arc carries you across. */
 @view-transition { navigation: auto; }
 ::view-transition-group(dp-arc) { animation-duration: 1s; animation-timing-function: cubic-bezier(.2,.6,.2,1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .8s; }
@@ -41,7 +41,7 @@ addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentE
 @keyframes dp-glint { from { transform: rotate(-11deg); } to { transform: rotate(11deg); } }
 @media (prefers-reduced-motion: reduce) { .dp .glint { animation: none; transform: rotate(-3deg); } }
 .dp .page { margin-top: 8px; }
-/* MOCKUP 2026-11-24, not approved: inline so style.css stays untouched */
+/* Inline so style.css stays untouched (2026-11-24) */
 .dp .page{max-width:1040px}
 .dp .dp-top{text-align:center;max-width:680px;margin:0 auto}
 .dp h1{font-size:44px;margin-bottom:16px}
@@ -153,7 +153,7 @@ addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentE
  {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": "Dove’s Path. The Bible: find any passage, & hear it read.",
+  "name": "Dove’s Path. The Bible: find any passage, and hear it read.",
   "description": "Psalm 23 opened from the book list and read aloud, verse by verse",
   "thumbnailUrl": "https://prothesis.net/assets/video/bible-poster.webp",
   "contentUrl": "https://prothesis.net/assets/video/bible.mp4",
@@ -515,7 +515,7 @@ document.addEventListener('DOMContentLoaded',function(){var bar=document.querySe
       <div class="hb-caps" aria-hidden="true"><span data-t="m">Listen.</span><span data-t="d">Keep.</span><span data-t="e">Return.</span></div></div>
     <div class="hb-c">
       <div class="hx-mark"><img class="i" src="/assets/img/app/dovespath-icon.png" alt=""><img class="w nav" src="/assets/img/app/doves-path-wordmark.svg" alt="Dove’s Path"><img class="w lin" src="/assets/img/app/doves-path-wordmark-linen.svg" alt=""><span class="hb-tl">Carry the Word into the day</span></div>
-      <p class="hb-tag hb-move"><span data-t="m">Hear one passage, slowly.</span><span data-t="d">Turn it over, &amp; find more treasures in&nbsp;it.</span><span data-t="e">Bring the day back to Him.</span></p>
+      <p class="hb-tag hb-move"><span data-t="m">Hear one passage, slowly.</span><span data-t="d">Turn it over, and find more treasures in&nbsp;it.</span><span data-t="e">Bring the day back to Him.</span></p>
       <div class="hx-phone"><span class="hx-screen" role="img" aria-label="Dove’s Path on a phone through one day: a passage read aloud in the morning, a thought kept during the day, the passage again in the evening with what was marked">
         <video data-t="m" aria-label="Morning in Dove’s Path: The Passage read aloud, a phrase marked, and a line written in Your Words" src="/assets/video/morning.mp4" poster="/assets/video/morning-poster.webp" muted playsinline preload="auto"></video>
         <video data-t="d" aria-label="Day in Dove’s Path: a line jotted in Ponder and kept for the day" src="/assets/video/day.mp4" muted playsinline preload="auto"></video>
@@ -620,8 +620,8 @@ later(function(){go('m')},still?200:2600);
     </article>
     <article class="card" tabindex="-1" data-flow="day" data-video="/assets/video/day.mp4" data-poster="/assets/video/day-poster.webp" data-len="6" data-video-alt="A line jotted during the day and kept under Pondered today">
       <p class="card-kicker">Day</p>
-      <h3 class="card-head">Turn it over, &amp; find more treasures in&nbsp;it.</h3>
-      <div class="card-phone"><img src="/assets/img/app/day-01.webp" alt="Dove’s Path during the day: Ponder, with the morning’s thread &amp; hold verse" width="1200" height="2609" loading="lazy" decoding="async"></div>
+      <h3 class="card-head">Turn it over, and find more treasures in&nbsp;it.</h3>
+      <div class="card-phone"><img src="/assets/img/app/day-01.webp" alt="Dove’s Path during the day: Ponder, with the morning’s thread and hold verse" width="1200" height="2609" loading="lazy" decoding="async"></div>
       <div class="flow" aria-label="Day, screen by screen">
         <img src="/assets/img/app/day-01.webp" alt="Ponder: the morning’s thread and hold verse, Psalm 23:2, above a thought kept during the day" width="1200" height="2609" loading="lazy" decoding="async">
         <img src="/assets/img/app/ponder-composer.webp" alt="Ponder: a thought being written in the composer" width="1200" height="2609" loading="lazy" decoding="async">
@@ -629,7 +629,7 @@ later(function(){go('m')},still?200:2600);
     </article>
     <article class="card" tabindex="-1" data-flow="bible" data-video="/assets/video/bible.mp4" data-poster="/assets/video/bible-poster.webp" data-len="15" data-video-alt="Psalm 23 opened from the book list and read aloud, verse by verse">
       <p class="card-kicker">The Bible</p>
-      <h3 class="card-head">Find any passage, &amp;&nbsp;hear it read.</h3>
+      <h3 class="card-head">Find any passage, and&nbsp;hear it read.</h3>
       <div class="card-phone"><img src="/assets/img/app/bible-01.webp" alt="Dove’s Path Bible: Psalm 23 open" width="1200" height="2609" loading="lazy" decoding="async"></div>
       <div class="flow" aria-label="The Bible, screen by screen">
         <img src="/assets/img/app/bible-new-selector.webp" alt="The passage selector: every book of the Old Testament, coloured by Law, History, Poetry and Prophets" width="1200" height="2609" loading="lazy" decoding="async">
@@ -642,7 +642,7 @@ later(function(){go('m')},still?200:2600);
     <article class="card" tabindex="-1" data-flow="evening" data-video="/assets/video/evening-reflect.mp4" data-poster="/assets/img/app/evening-reflect-poster.webp" data-len="8" data-video-alt="Reflect: Recollect brings back the morning, then the jots held from the day">
       <p class="card-kicker">Evening</p>
       <h3 class="card-head">Bring the day back to Him.</h3>
-      <div class="card-phone"><img src="/assets/img/app/evening-01.webp" alt="Dove’s Path in the evening: Recollect, the morning’s thread &amp; verse brought back" width="780" height="1688" loading="lazy" decoding="async"></div>
+      <div class="card-phone"><img src="/assets/img/app/evening-01.webp" alt="Dove’s Path in the evening: Recollect, the morning’s thread and verse brought back" width="780" height="1688" loading="lazy" decoding="async"></div>
       <div class="flow" aria-label="Evening, screen by screen">
         <img src="/assets/img/app/evening-01.webp" alt="Recollect: the morning’s thread and verse, brought back in the evening" width="780" height="1688" loading="lazy" decoding="async">
         <img src="/assets/img/app/evening-02.webp" alt="Turning: the day’s words and what weighed on you" width="780" height="1688" loading="lazy" decoding="async">
@@ -667,9 +667,9 @@ later(function(){go('m')},still?200:2600);
 <div class="dp-ch dp-ch-keeps" data-settle="What it keeps">
 <main class="page dp-rest">
   <section class="keeps">
-    <style>.kbr{display:inline}@media(max-width:860px){.kbr{display:block;height:0}}</style><h2>What it keeps &amp;<span class="kbr">&nbsp;</span>what it doesn’t</h2>
+    <style>.kbr{display:inline}@media(max-width:860px){.kbr{display:block;height:0}}</style><h2>What it keeps and<span class="kbr">&nbsp;</span>what it doesn’t</h2>
     <p>No ads. No feed. No streaks.<br>Nothing is counted. No one is keeping score. <b>Jesus</b> is keeping you.</p>
-    <p>What you write stays on your phone. You can back it up to your own Dropbox, &amp;&nbsp;export it any time.</p>
+    <p>What you write stays yours. We keep a locked copy that only you can open. You can back it up to your own Dropbox, export it any time, or turn the copy off and keep everything on your phone.</p>
     <p class="small"><a href="/dovespath/privacy">How Dove’s Path handles your records</a></p>
   </section>
 </main>
@@ -678,12 +678,12 @@ later(function(){go('m')},still?200:2600);
 <main class="page dp-rest">
   <section class="beta" id="beta">
     <h2>The Beta</h2>
-    <p>The Beta is open, in small waves. Leave your email, &amp;&nbsp;we’ll invite you in the next one. The Beta is&nbsp;free.</p>
+    <p>The Beta is open, in small waves. Leave your email, and&nbsp;we’ll invite you in the next one. The Beta is&nbsp;free.</p>
     <form class="join" action="https://prothesis-waitlist.prothesis.workers.dev/subscribe" method="post">
       <fieldset class="join-phone">
         <legend>Which phone do you use?</legend>
-        <label><input type="radio" name="phone" value="iphone" required> <span>iPhone — join the Beta</span></label>
-        <label><input type="radio" name="phone" value="android"> <span>Android — coming later</span></label>
+        <label><input type="radio" name="phone" value="iphone" required> <span>iPhone: join the Beta</span></label>
+        <label><input type="radio" name="phone" value="android"> <span>Android: coming later</span></label>
       </fieldset>
       <div class="join-country">
         <label for="join-country">Which country do you live in?</label>
@@ -699,7 +699,7 @@ later(function(){go('m')},still?200:2600);
           <option value="AD">Andorra</option>
           <option value="AO">Angola</option>
           <option value="AI">Anguilla</option>
-          <option value="AG">Antigua &amp; Barbuda</option>
+          <option value="AG">Antigua and Barbuda</option>
           <option value="AR">Argentina</option>
           <option value="AM">Armenia</option>
           <option value="AW">Aruba</option>
@@ -717,7 +717,7 @@ later(function(){go('m')},still?200:2600);
           <option value="BM">Bermuda</option>
           <option value="BT">Bhutan</option>
           <option value="BO">Bolivia</option>
-          <option value="BA">Bosnia &amp; Herzegovina</option>
+          <option value="BA">Bosnia and Herzegovina</option>
           <option value="BW">Botswana</option>
           <option value="BR">Brazil</option>
           <option value="IO">British Indian Ocean Territory</option>
@@ -874,7 +874,7 @@ later(function(){go('m')},still?200:2600);
           <option value="RW">Rwanda</option>
           <option value="WS">Samoa</option>
           <option value="SM">San Marino</option>
-          <option value="ST">São Tomé &amp; Príncipe</option>
+          <option value="ST">São Tomé and Príncipe</option>
           <option value="SA">Saudi Arabia</option>
           <option value="SN">Senegal</option>
           <option value="RS">Serbia</option>
@@ -892,15 +892,15 @@ later(function(){go('m')},still?200:2600);
           <option value="ES">Spain</option>
           <option value="LK">Sri Lanka</option>
           <option value="BL">St. Barthélemy</option>
-          <option value="SH">St. Helena, Ascension &amp; Tristan da Cunha</option>
-          <option value="KN">St. Kitts &amp; Nevis</option>
+          <option value="SH">St. Helena, Ascension and Tristan da Cunha</option>
+          <option value="KN">St. Kitts and Nevis</option>
           <option value="LC">St. Lucia</option>
           <option value="MF">St. Martin</option>
-          <option value="PM">St. Pierre &amp; Miquelon</option>
-          <option value="VC">St. Vincent &amp; Grenadines</option>
+          <option value="PM">St. Pierre and Miquelon</option>
+          <option value="VC">St. Vincent and Grenadines</option>
           <option value="SD">Sudan</option>
           <option value="SR">Suriname</option>
-          <option value="SJ">Svalbard &amp; Jan Mayen</option>
+          <option value="SJ">Svalbard and Jan Mayen</option>
           <option value="SE">Sweden</option>
           <option value="CH">Switzerland</option>
           <option value="SY">Syria</option>
@@ -912,11 +912,11 @@ later(function(){go('m')},still?200:2600);
           <option value="TG">Togo</option>
           <option value="TK">Tokelau</option>
           <option value="TO">Tonga</option>
-          <option value="TT">Trinidad &amp; Tobago</option>
+          <option value="TT">Trinidad and Tobago</option>
           <option value="TN">Tunisia</option>
           <option value="TR">Türkiye</option>
           <option value="TM">Turkmenistan</option>
-          <option value="TC">Turks &amp; Caicos Islands</option>
+          <option value="TC">Turks and Caicos Islands</option>
           <option value="TV">Tuvalu</option>
           <option value="VI">U.S. Virgin Islands</option>
           <option value="UG">Uganda</option>
@@ -929,7 +929,7 @@ later(function(){go('m')},still?200:2600);
           <option value="VA">Vatican City</option>
           <option value="VE">Venezuela</option>
           <option value="VN">Vietnam</option>
-          <option value="WF">Wallis &amp; Futuna</option>
+          <option value="WF">Wallis and Futuna</option>
           <option value="EH">Western Sahara</option>
           <option value="YE">Yemen</option>
           <option value="ZM">Zambia</option>

@@ -514,3 +514,9 @@ a.dp-bar-link:hover{opacity:1;text-decoration:underline}
 }
 @media(prefers-reduced-motion:reduce){.dp-bar,.dp-bar.is-on,.dp-cue,.dp-cue.is-on{transition:none}}
 html:has(.cards-wrap.is-stage) .dp-bar,html:has(.cards-wrap.is-stage) .dp-cue{opacity:0;visibility:hidden}
+
+/* The account-deletion form on the Dove's Path privacy page (2026-12-15). It posts to the app's server. */
+.delete-form { max-width: 420px; margin: 20px 0 8px; }
+.delete-form label { display: block; margin-bottom: 6px; font-size: 15px; color: var(--slate); }
+.delete-form input { display: block; width: 100%; box-sizing: border-box; padding: 14px 16px; margin-bottom: 14px; border: 1.5px solid var(--slate); border-radius: 12px; font: inherit; font-size: 18px; background: #fff; color: var(--navy); }
+.delete-form button { display: block; width: 100%; padding: 15px 20px; border: 0; border-radius: 12px; font: inherit; font-size: 18px; font-weight: 700; background: var(--navy); color: var(--linen); cursor: pointer; }
