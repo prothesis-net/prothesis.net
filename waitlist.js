@@ -15,9 +15,28 @@
     thanksAbroad: 'Thank you. You’re on the list. The beta opens in the United States first; we’ll write when it opens where you are.',
     thanksAndroid: 'Thank you. You’re on the list. We’ll write when our first app comes to Android.',
   };
+  // How this person reached the page, as one word for a running total: google, bing, search (another search engine),
+  // site (another website), link (the address carried a from= or utm_source= tag) or unknown. The tag itself, the other
+  // site's name, the address and any search words are never sent, and nothing is stored on this device. A browser that
+  // asks not to be counted sends "unknown", as in watch.js.
+  var came = (function () {
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return 'unknown';
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('from') || q.get('utm_source')) return 'link';
+      if (!document.referrer) return 'unknown';
+      var r = new URL(document.referrer);
+      if (r.host === location.host) return 'unknown';                 // came from another page of this site: the first page is not known here
+      var host = r.hostname.toLowerCase().replace(/^www\./, '');
+      if (/^google\.[a-z.]{2,6}$|^com\.google\.android\.googlequicksearchbox$/.test(host)) return 'google';
+      if (/^(cn\.)?bing\.com$/.test(host)) return 'bing';
+      if (/^duckduckgo\.com$|(^|\.)search\.yahoo\.com$|^ecosia\.org$|^search\.brave\.com$|^yandex\.[a-z.]{2,6}$|^baidu\.com$|^startpage\.com$|^kagi\.com$/.test(host)) return 'search';
+      return 'site';
+    } catch (_) { return 'unknown'; }
+  })();
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var data = { email: form.email.value, first_name: form.first_name ? form.first_name.value : '', phone: form.phone.value, country: form.country.value, website: form.website.value, t: Date.now() - t0 };
+    var data = { email: form.email.value, first_name: form.first_name ? form.first_name.value : '', phone: form.phone.value, country: form.country.value, website: form.website.value, t: Date.now() - t0, source: came };
     msg.textContent = ''; msg.classList.remove('is-error'); button.disabled = true;
     fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
