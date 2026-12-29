@@ -332,6 +332,15 @@ html:not(.js) .card .flow img { display: block; width: 100%; height: auto; borde
 .join-select option { color: var(--navy); background: var(--linen); }
 .join-select:focus-visible { outline: 3px solid var(--linen); outline-offset: 4px; }
 .join-note { margin: 10px auto 0; max-width: 420px; font-size: 16px; line-height: 1.45; color: var(--linen); opacity: .85; }
+.join-name { margin: 0 0 22px; text-align: center; }   /* first name, to greet people by name when their wave opens (Albert, 2026-12-29) */
+.join-name label { display: block; margin-bottom: 12px; font-size: 18px; line-height: 1.45; color: var(--linen); }
+.join-text {
+  width: 100%; max-width: 420px; min-height: 56px; padding: 0 22px; margin: 0;
+  border: 1.5px solid var(--linen); border-radius: 12px; background: transparent; color: var(--linen);
+  font-family: "Prothesis Basic"; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.2;
+}
+.join-text::placeholder { color: var(--sea); opacity: 1; }
+.join-text:focus-visible { outline: 3px solid var(--linen); outline-offset: 4px; }
 .join-email {
   flex: 1 1 auto; min-width: 0; min-height: 64px; padding: 0 22px; margin: 0;
   border: 1.5px solid var(--linen); border-right: 0; border-radius: 12px 0 0 12px; background: transparent; color: var(--linen);
