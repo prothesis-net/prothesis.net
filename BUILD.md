@@ -261,6 +261,8 @@ Commit straight to `main`. If you can't, open a pull request and say so.
 
 ## Guidepost (2026-12-29, site 8357e0b to 423a5d4 and after)
 
+**Name (2026-12-30).** Visitors read **Guides**, not Guidepost (Albert: *"change it to Guides"*): the menu label in `totop.js`, the footer link on every page, and four places in `preview/serve.py` (the top label, the index heading, the index title, the footer match). The folder and addresses keep `guidepost`.
+
 **Files.** `dovespath/guidepost/index.html` (the index) and `dovespath/guidepost/how-to-read-the-bible/index.html` (the first article). Both are **generated**: do not edit them by hand. The builder is `preview/serve.py` in the vault folder `marketing/website/article-reading-the-bible-lectio-divina-2026-12-14/`. It takes the head and footer from `dovespath/privacy.html`, the words from `article-draft-clean-2026-12-29.md`, and carries the pages' own CSS and script inline. `python3 preview/serve.py --write --doors` writes both pages into this folder; without arguments it serves a local preview on port 4747 with a "Draft preview" flag and `noindex`.
 
 **Look.** The Dove’s Path morning: a sky band (`#f6e7c4` to Linen), a low sun, gold wave lines, navy text, the logo turned navy with a CSS filter. Not the navy band of the other pages. Title and byline centered. Reading column 680px.
@@ -272,7 +274,7 @@ Commit straight to `main`. If you can't, open a pull request and say so.
 **The button.** A link whose text ends in » becomes the centered gold pill (`.cta`).
 
 **The header (2026-12-30).** One slim header on every page, built by `totop.js` (look in `style.css`, `.dp-bar`): the Prothesis logo on the left, a hamburger menu on the right. It replaces the top-right links, « The Story / « Dove’s Path, and the navy site bar that dropped over them. Albert: *"maybe it should just be a simple menu, the hamburger menu"*; *"Build it"*; *"Push it live"*.
-- **Menu:** The Story (home), Dove’s Path (its wordmark), Guidepost, About. A gold dot marks the page the reader is on; on that page the name goes to the top, on a page under it (an article, the privacy page) it leads to its page.
+- **Menu:** The Story (home), Dove’s Path (its wordmark), Guides, About. A gold dot marks the page the reader is on; on that page the name goes to the top, on a page under it (an article, the privacy page) it leads to its page.
 - **Home page:** the Dove’s Path wordmark also stays beside the menu, since nothing else on that first screen names the app (CMO review; keeps the 2026-12-29 *"wordmark is better"*).
 - **Scrolling:** `is-top` is clear and part of the page; `is-shown` is the same header held after turning back up, until the reader goes down again. No timer. The Beta cue and the back-to-top button keep their 7.5 s.
 - **Color:** `is-light` (cream, Navy ink) on the Dove’s Path and Guidepost pages, Navy elsewhere; on the Dove’s Path hero the clear header turns Linen for evening and night. `has-mark`: a page that opens on its own large logo hides the small one at the top.

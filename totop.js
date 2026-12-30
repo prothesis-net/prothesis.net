@@ -31,7 +31,7 @@
     '<div class="dp-bar-end">' + (home ? '<a class="dp-bar-door" href="/dovespath/">' + wordmark('-linen') + '</a>' : '') +
     '<button class="dp-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="dp-menu"><span></span><span></span><span></span></button></div>' +
     '<nav class="dp-menu" id="dp-menu" aria-label="Site">' + item('/', 'The Story') + item('/dovespath/', wordmark(light ? '' : '-linen')) +
-    item('/dovespath/guidepost/', 'Guidepost') + item('/about', 'About') + '</nav>';
+    item('/dovespath/guidepost/', 'Guides') + item('/about', 'About') + '</nav>';
   var place = '';
   if (window.scrollY <= 0) { place = 'top'; bar.classList.add('is-top'); }   // set before it is on the page, so it opens clear, with no fade
   document.body.insertBefore(bar, document.body.firstChild);
