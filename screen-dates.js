@@ -18,7 +18,7 @@
     short: function (d) { return DAYS[d.getDay()].slice(0, 3) + ' ' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   };
 
-  // Where each date sits (screenshot pixels, 780 × 1688 unless noted), fitted against the originals: the box to clear, the plain
+  // Where each date sits (screenshot pixels, 780 × 1696 unless noted), fitted against the originals: the box to clear, the plain
   // background strips to its left and right (x from–to, same rows), and how the app set the words.
   var SPOT = {
     morning: { say: 'long', box: [246, 296, 534, 337], L: [196, 236], R: [546, 586],
