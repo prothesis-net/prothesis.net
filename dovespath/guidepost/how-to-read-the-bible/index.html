@@ -58,6 +58,17 @@
 .guide .g-waves path { fill: none; stroke: #c9a94f; stroke-width: 1.2; stroke-opacity: .55; vector-effect: non-scaling-stroke; }
 .guide .g-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 22px 28px; }
 .guide .g-bar .logo { width: 150px; filter: brightness(0) saturate(100%) invert(9%) sepia(13%) saturate(1500%) hue-rotate(160deg); }
+.guide .g-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.guide .g-back { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; letter-spacing: .08em; text-decoration: none; color: var(--navy); opacity: .75; }
+.guide .g-back span { font-size: 24px; line-height: 14px; height: 14px; display: block; transform: translateY(-2px); }
+.guide .g-back:hover { opacity: 1; }
+.guide .g-index { max-width: 680px; margin: 0 auto; }
+.guide .g-index .g-sub { text-align: center; color: var(--slate); margin-bottom: 44px; }
+.guide .g-card { display: block; text-decoration: none; color: inherit; background: #fbf7ea; border: 1px solid rgba(176,138,52,.28); border-left: 3px solid #b08a34; border-radius: 6px; padding: 24px 26px; }
+.guide .g-card:hover { border-color: #b08a34; }
+.guide .g-card h2 { margin: 0 0 8px; font-size: 25px; }
+.guide .g-card p { margin: 0; }
+.guide .g-card .g-read { margin-top: 12px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #8a6a1f; }
 .guide .g-bar nav { display: flex; align-items: center; gap: 26px; }
 .guide .g-bar nav a { color: var(--navy); text-decoration: none; font-size: 15px; letter-spacing: .06em; opacity: .8; padding-bottom: 3px; border-bottom: 1.5px solid transparent; }
 .guide .g-bar nav a:hover { opacity: 1; }
@@ -71,12 +82,12 @@
 .guide .g-line { margin-top: 8px; font-style: italic; font-size: 19px; color: var(--navy); opacity: .85; }
 .guide .page { margin-top: 28px; }
 .guide .answer { background: rgba(246,231,196,.45); }
-.guide .cta { background: #d2b45a; color: var(--navy); border-radius: 12px; }
+.guide .cta { background: #d2b45a; color: var(--navy); border-radius: 999px; display: block; width: fit-content; margin-left: auto; margin-right: auto; }
 @media (max-width: 640px) { .guide .band { padding: 86px 20px 72px; } .guide .g-bar { padding: 16px 18px; } .guide .g-bar .logo { width: 112px; } .guide .g-bar nav { gap: 14px; } .guide .g-bar nav a { font-size: 13px; } .guide .g-bar nav a:first-child { display: none; } .guide .g-mark .w { width: 150px; } .guide .g-sun { width: 130px; height: 130px; margin: -65px 0 0 -65px; } }
 .guide .verse-quote p:first-child { font-family: "Prothesis Scripture", serif; font-size: 23px; line-height: 1.45; }
 @media (max-width: 640px) { .guide .band { padding: 84px 20px 130px; } .guide .g-bar { padding: 16px 18px; } .guide .g-bar .logo { width: 118px; } .guide .g-mark .w { width: 150px; } }
 .garc { display: none; }
-@media (min-width: 1024px) {
+@media (min-width: 820px) {
   .garc { display: block; position: fixed; z-index: 5; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
   .garc svg { position: absolute; left: 0; top: 0; overflow: visible; }
   .garc-line { fill: none; stroke: #b08a34; stroke-width: 1.5; stroke-opacity: .8; }
@@ -166,7 +177,7 @@
 <p>The aim is not to get better at reading the Bible. It is to meet God in it, and to deeply grow your relationship with Him. When that begins to happen, people find they look forward to it. The Holy Spirit does the speaking. Our part is to come, slow down, and listen.</p>
 <h2 id="a-simple-way-to-practice-lectio-divina">A simple way to practice Lectio Divina</h2>
 <p>This is why we made Dove’s Path at Prothesis: a phone app that makes this practice simple to start and easy to keep. It is in Beta now, and you are welcome to come and see.</p>
-<p><a class="cta" href="/dovespath/">Come and see Dove’s Path →</a></p>
+<p><a class="cta" href="/dovespath/">Come and see Dove’s Path »</a></p>
 <div class="qa">
 <h2 id="common-questions">Common questions</h2>
 <h3 id="what-is-lectio-divina">What is Lectio Divina?</h3>
