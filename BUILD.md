@@ -271,9 +271,12 @@ Commit straight to `main`. If you can't, open a pull request and say so.
 
 **The button.** A link whose text ends in » becomes the centered gold pill (`.cta`).
 
-**The site bar** (`totop.js`): Guidepost sits between Dove’s Path and About and leads to the index. On a Guidepost article it is bold and still a link; on the index it is bold and goes to the top. Dove’s Path is not bold on Guidepost pages. `style.css` narrows the bar under 380px so four names fit.
-
-**The home page’s top-right links (2026-12-29).** Dove’s Path stays its wordmark and is set apart as the door: 18px tall beside the 17px text links (15.5px on phones), with a wider gap before Guidepost (`.top-dp` in `style.css`). At 350px and under it goes back to 13px with no extra gap so the row fits. No button, pill or gold. Albert: *"wordmark is better"*; *"Push it live"*.
+**The header (2026-12-30).** One slim header on every page, built by `totop.js` (look in `style.css`, `.dp-bar`): the Prothesis logo on the left, a hamburger menu on the right. It replaces the top-right links, « The Story / « Dove’s Path, and the navy site bar that dropped over them. Albert: *"maybe it should just be a simple menu, the hamburger menu"*; *"Build it"*; *"Push it live"*.
+- **Menu:** The Story (home), Dove’s Path (its wordmark), Guidepost, About. A gold dot marks the page the reader is on; on that page the name goes to the top, on a page under it (an article, the privacy page) it leads to its page.
+- **Home page:** the Dove’s Path wordmark also stays beside the menu, since nothing else on that first screen names the app (CMO review; keeps the 2026-12-29 *"wordmark is better"*).
+- **Scrolling:** `is-top` is clear and part of the page; `is-shown` is the same header held after turning back up, until the reader goes down again. No timer. The Beta cue and the back-to-top button keep their 7.5 s.
+- **Color:** `is-light` (cream, Navy ink) on the Dove’s Path and Guidepost pages, Navy elsewhere; on the Dove’s Path hero the clear header turns Linen for evening and night. `has-mark`: a page that opens on its own large logo hides the small one at the top.
+- No page carries header links in its HTML, so without JavaScript the footer links are the way around.
 
 **Search.** Each page has its own title, description and canonical link; the article carries Article data (author Albert Lee, dates). Both are in `sitemap.xml`. After a change, ping IndexNow (key file at the site root; record in the vault's `marketing/dovespath-search-check.md`).
 

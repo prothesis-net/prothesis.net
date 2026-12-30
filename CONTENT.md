@@ -249,12 +249,11 @@ Card 1: **How to Read the Bible: Consider Lectio Divina** · You can hear God an
 
 [NOTE: The article's words are not copied here. Their source is `article-draft-clean-2026-12-29.md` in the vault, at `marketing/website/article-reading-the-bible-lectio-divina-2026-12-14/`; the page is built from that file (see BUILD.md). Change the words there, then rebuild. Albert's own words and rulings for it are in `interview-albert-2026-12-29.md` beside it.]
 
-Top of both Guidepost pages: the Dove’s Path mark, GUIDEPOST, and the line *Hear Jesus in His Word.* Under the Prothesis logo: *« Dove’s Path*, back to `/dovespath/`.
+Top of both Guidepost pages: the Dove’s Path mark, GUIDEPOST, and the line *Hear Jesus in His Word.*
 
 ## Doors into Guidepost
 
-- Top-right links on the home page and the Dove’s Path page: Dove’s Path, Guidepost, About.
-- The navy site bar on every page: Dove’s Path, Guidepost, About.
+- The menu in the header on every page: The Story, Dove’s Path, Guidepost, About. (The home page also shows the Dove’s Path wordmark beside the menu.)
 - The Dove’s Path page, at the foot of the practice band: *New to Lectio Divina? Read the guide →* (to the first article).
 - The footer on every page: Guidepost, after About.
 - `dovespath.app/guidepost` forwards to the index.
