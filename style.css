@@ -133,7 +133,8 @@ html.dp-bar-top .logo-link { opacity: 0; }   /* the site bar is over the top of 
 .top-nav { position: absolute; top: 18px; right: 24px; z-index: 2; display: flex; align-items: center; gap: 22px; }
 .top-nav .top-link { position: static; font-size: 17px; }
 .top-dp { display: inline-flex; align-items: center; }
-.top-dp img { display: block; height: 15px; width: auto; opacity: .92; transition: opacity .2s ease; }
+.top-dp { margin-right: 14px; }  /* the door is set apart from Guidepost and About, and a fifth taller (CMO review; Albert, 2026-12-29: "wordmark is better"; "Push it live") */
+.top-dp img { display: block; height: 18px; width: auto; opacity: .92; transition: opacity .2s ease; }
 .top-dp:hover img, .top-dp:focus-visible img { opacity: 1; }
 
 /* The golden arc */
@@ -462,7 +463,8 @@ footer a { color: inherit; }
   .btn { padding: 18px 30px; }
   .top-link { right: 16px; top: 10px; }
   .top-nav { right: 16px; top: 10px; gap: 16px; }
-  .top-dp img { height: 13px; }
+  .top-dp { margin-right: 6px; }
+  .top-dp img { height: 15.5px; }
   .top-nav .top-link { font-size: 14.5px; }
   .fine a, footer a { display: inline-block; padding: 10px 4px; margin: -10px -4px; }
   .art-credit { right: 16px; bottom: 12px; }
@@ -530,3 +532,9 @@ html:has(.cards-wrap.is-stage) .dp-bar,html:has(.cards-wrap.is-stage) .dp-cue{op
 .delete-form label { display: block; margin-bottom: 6px; font-size: 15px; color: var(--slate); }
 .delete-form input { display: block; width: 100%; box-sizing: border-box; padding: 14px 16px; margin-bottom: 14px; border: 1.5px solid var(--slate); border-radius: 12px; font: inherit; font-size: 18px; background: #fff; color: var(--navy); }
 .delete-form button { display: block; width: 100%; padding: 15px 20px; border: 0; border-radius: 12px; font: inherit; font-size: 18px; font-weight: 700; background: var(--navy); color: var(--linen); cursor: pointer; }
+
+/* Narrowest phones: the wordmark goes back to the links' size so the row still fits (2026-12-29) */
+@media (max-width: 350px) {
+  .top-dp { margin-right: 0; }
+  .top-dp img { height: 13px; }
+}

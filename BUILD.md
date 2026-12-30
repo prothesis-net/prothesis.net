@@ -271,6 +271,8 @@ Commit straight to `main`. If you can't, open a pull request and say so.
 
 **The site bar** (`totop.js`): Guidepost sits between Dove’s Path and About and leads to the index. On a Guidepost article it is bold and still a link; on the index it is bold and goes to the top. Dove’s Path is not bold on Guidepost pages. `style.css` narrows the bar under 380px so four names fit.
 
+**The home page’s top-right links (2026-12-29).** Dove’s Path stays its wordmark and is set apart as the door: 18px tall beside the 17px text links (15.5px on phones), with a wider gap before Guidepost (`.top-dp` in `style.css`). At 350px and under it goes back to 13px with no extra gap so the row fits. No button, pill or gold. Albert: *"wordmark is better"*; *"Push it live"*.
+
 **Search.** Each page has its own title, description and canonical link; the article carries Article data (author Albert Lee, dates). Both are in `sitemap.xml`. After a change, ping IndexNow (key file at the site root; record in the vault's `marketing/dovespath-search-check.md`).
 
 **The shortcut.** `dovespath.app/guidepost` and `/guidepost/<article>` forward here through the Cloudflare Worker in the vault's `it/domains-dns/dovespath-app-forwarder/`.
