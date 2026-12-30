@@ -256,3 +256,23 @@ Only `opacity` and `transform` animate. Nothing else moves except the glint. Und
 - Each of chapters 4, 5 and 7 shows "Painting: Yudianto Prabowo"; chapters 2 and 3 do not.
 
 Commit straight to `main`. If you can't, open a pull request and say so.
+
+## Guidepost (2026-12-29, site 8357e0b to 423a5d4 and after)
+
+**Files.** `dovespath/guidepost/index.html` (the index) and `dovespath/guidepost/how-to-read-the-bible/index.html` (the first article). Both are **generated**: do not edit them by hand. The builder is `preview/serve.py` in the vault folder `marketing/website/article-reading-the-bible-lectio-divina-2026-12-14/`. It takes the head and footer from `dovespath/privacy.html`, the words from `article-draft-clean-2026-12-29.md`, and carries the pages' own CSS and script inline. `python3 preview/serve.py --write --doors` writes both pages into this folder; without arguments it serves a local preview on port 4747 with a "Draft preview" flag and `noindex`.
+
+**Look.** The Dove’s Path morning: a sky band (`#f6e7c4` to Linen), a low sun, gold wave lines, navy text, the logo turned navy with a CSS filter. Not the navy band of the other pages. Title and byline centered. Reading column 680px.
+
+**The side arc.** On screens 820px and wider, a gold arc at the right edge with one stop per `h1`/`h2`; the stop for the section being read glows, a stop names its section on hover or focus, and a click scrolls there. It is its own small script, not `scroll-settle.js` (that script moves a page chapter by chapter, which does not suit a long article). The index page has no arc.
+
+**Verse links.** A verse reference written as a markdown link with a title becomes a `.g-ref` span that shows the verse on hover, focus or tap. The class is not `.verse`: `style.css` already uses that name.
+
+**The button.** A link whose text ends in » becomes the centered gold pill (`.cta`).
+
+**The site bar** (`totop.js`): Guidepost sits between Dove’s Path and About and leads to the index. On a Guidepost article it is bold and still a link; on the index it is bold and goes to the top. Dove’s Path is not bold on Guidepost pages. `style.css` narrows the bar under 380px so four names fit.
+
+**Search.** Each page has its own title, description and canonical link; the article carries Article data (author Albert Lee, dates). Both are in `sitemap.xml`. After a change, ping IndexNow (key file at the site root; record in the vault's `marketing/dovespath-search-check.md`).
+
+**The shortcut.** `dovespath.app/guidepost` and `/guidepost/<article>` forward here through the Cloudflare Worker in the vault's `it/domains-dns/dovespath-app-forwarder/`.
+
+**A new article:** add its folder under `dovespath/guidepost/`, a card on the index, a line in `sitemap.xml`, and check it at phone width and at 820px and wider.

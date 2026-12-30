@@ -226,3 +226,35 @@ Prothesis LLC – Greater Chicago area, Illinois – contact@prothesis.net – �
 Return home
 
 [NOTE: "Return home" links to `/`.]
+
+---
+
+# Guidepost (`dovespath/guidepost/`, added 2026-12-29)
+
+Short written answers under Dove’s Path. Outward copy: Dove’s Path, never the codename; "and", not "&"; no em-dashes.
+
+## Index (`dovespath/guidepost/index.html`, reached at `/dovespath/guidepost/`)
+
+# Guidepost
+
+Short, plain answers for anyone wondering how to hear God in His Word.
+
+[NOTE: One card per article, newest first. Each card: the article title, one sentence, and the reading time. No dates, tags or counts.]
+
+Card 1: **How to Read the Bible: Consider Lectio Divina** · You can hear God and be with Him in His Word. One old way: a short passage, read slowly, more than once. · 9 minute read
+
+## First article (`dovespath/guidepost/how-to-read-the-bible/index.html`)
+
+**How to Read the Bible: Consider Lectio Divina**, by Albert Lee. Published 2026-12-29.
+
+[NOTE: The article's words are not copied here. Their source is `article-draft-clean-2026-12-29.md` in the vault, at `marketing/website/article-reading-the-bible-lectio-divina-2026-12-14/`; the page is built from that file (see BUILD.md). Change the words there, then rebuild. Albert's own words and rulings for it are in `interview-albert-2026-12-29.md` beside it.]
+
+Top of both Guidepost pages: the Dove’s Path mark, GUIDEPOST, and the line *Hear Jesus in His Word.* Under the Prothesis logo: *« Dove’s Path*, back to `/dovespath/`.
+
+## Doors into Guidepost
+
+- Top-right links on the home page and the Dove’s Path page: Dove’s Path, Guidepost, About.
+- The navy site bar on every page: Dove’s Path, Guidepost, About.
+- The Dove’s Path page, at the foot of the practice band: *New to Lectio Divina? Read the guide →* (to the first article).
+- The footer on every page: Guidepost, after About.
+- `dovespath.app/guidepost` forwards to the index.
