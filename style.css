@@ -521,6 +521,7 @@ a.dp-bar-link:hover{opacity:1;text-decoration:underline}
   .dp-bar-link{font-size:15px}
   .dp-cue{font-size:15px;padding:10px 16px}
 }
+@media(max-width:380px){.dp-bar{padding-left:14px;padding-right:14px}.dp-bar-logo img{height:13px}.dp-bar-link{font-size:13.5px;letter-spacing:.02em}}   /* four names in the bar since Guidepost (2026-12-29): room on the narrowest phones */
 @media(prefers-reduced-motion:reduce){.dp-bar,.dp-bar.is-on,.dp-cue,.dp-cue.is-on{transition:none}}
 html:has(.cards-wrap.is-stage) .dp-bar,html:has(.cards-wrap.is-stage) .dp-cue{opacity:0;visibility:hidden}
 

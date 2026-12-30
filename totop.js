@@ -10,7 +10,7 @@
   document.body.appendChild(b);
   // It shows only while the reader is scrolling back up past the first screen, and goes away on scrolling down or after
   // a still moment, so it never sits over the words being read (Albert, 2026-12-03: it was covering text).
-  // The site bar (Albert, 2026-12-10): Prothesis, Dove's Path, About. It comes and goes with the button, on every
+  // The site bar (Albert, 2026-12-10): Prothesis, Dove's Path, Guidepost (2026-12-29: "this needs guidepost too"; it leads to the first article until there is an index), About. It comes and goes with the button, on every
   // screen size; the page the reader is on is bold and not a link. Names of places only, never a sign-up.
   var here = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
   // The current page's name is bold, and tapping it goes back to the top of the page (Albert, 2026-12-10). On a page
@@ -18,14 +18,14 @@
   function item(href, label) {
     var page = here.replace(/index\.html$/, '').replace(/\.html$/, '');
     var on = page === href || page === href.replace(/\/$/, '');
-    var under = !on && href === '/dovespath/' && here.indexOf('/dovespath') === 0;
+    var under = !on && href === '/dovespath/' && here.indexOf('/dovespath') === 0 && here.indexOf('/dovespath/guidepost') !== 0;   // a Guidepost page is its own place in the bar (Albert, 2026-12-29)
     if (on) return '<a class="dp-bar-link is-here" href="#" aria-current="page" data-top>' + label + '</a>';
     return '<a class="dp-bar-link' + (under ? ' is-here' : '') + '" href="' + href + '">' + label + '</a>';
   }
   var bar = document.createElement('nav');
   bar.className = 'dp-bar'; bar.setAttribute('aria-label', 'Site');
   bar.innerHTML = '<a class="dp-bar-logo" href="/"><img src="/assets/img/logo-primary-light-tm.png" alt="Prothesis" width="2483" height="335"></a>' +
-    '<span class="dp-bar-links">' + item('/dovespath/', 'Dove\u2019s Path') + item('/about', 'About') + '</span>';
+    '<span class="dp-bar-links">' + item('/dovespath/', 'Dove\u2019s Path') + item('/dovespath/guidepost/how-to-read-the-bible/', 'Guidepost') + item('/about', 'About') + '</span>';
   document.body.appendChild(bar);
   // The Beta cue (Albert, 2026-12-10): on a page with the sign-up, it comes up with the bar and the button while the
   // sign-up is still below the screen, and says where it is. A tap goes there. It never shows on the way down.
