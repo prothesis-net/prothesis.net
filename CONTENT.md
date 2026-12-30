@@ -249,7 +249,7 @@ Card 1: **How to Read the Bible: Consider Lectio Divina** · You can hear God an
 
 **How to Read the Bible: Consider Lectio Divina**, by Albert Lee. Published 2026-12-29.
 
-[NOTE: The article's words are not copied here. Their source is `article-draft-clean-2026-12-29.md` in the vault, at `marketing/website/article-reading-the-bible-lectio-divina-2026-12-14/`; the page is built from that file (see BUILD.md). Change the words there, then rebuild. Albert's own words and rulings for it are in `interview-albert-2026-12-29.md` beside it.]
+[NOTE: The article's words are not copied here. Their source is `article-live-2026-12-30.md` in the vault (the shorter version; the 2026-12-29 long version is `article-draft-clean-2026-12-29.md`), at `marketing/website/article-reading-the-bible-lectio-divina-2026-12-14/`; the page is built from that file (see BUILD.md). Change the words there, then rebuild. Albert's own words and rulings for it are in `interview-albert-2026-12-29.md` beside it.]
 
 Top of both Guides pages: the Dove’s Path mark, GUIDES, and the line *Hear Jesus in His Word.*
 
