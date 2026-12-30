@@ -241,9 +241,17 @@ Short written answers under Dove’s Path. Outward copy: Dove’s Path, never th
 
 Short, plain answers for anyone wondering how to hear God in His Word.
 
-[NOTE: One card per article, newest first. Each card: the article title, one sentence, and the reading time. No dates, tags or counts.]
+[NOTE: One card per article, in the order Albert ruled 2026-12-30 (not newest first). Each card: the article title, one sentence, and the reading time. No dates, tags or counts.]
 
-Card 1: **How to Read the Bible: Consider Lectio Divina** · You can hear God and be with Him in His Word. One old way: a short passage, read slowly, more than once. · 9 minute read
+Card 1: **How to Read the Bible: Consider Lectio Divina** · You can hear God and be with Him in His Word. One old way: a short passage, read slowly, more than once. · 5 minute read
+Card 2: **How to Hear God’s Voice in His Word** · Start with His Word, read slowly, and pause. The morning I realized I could hear Him. · 4 minute read
+Card 3: **Where to Start Reading the Bible** · Open a Gospel, and take one short passage. You don’t have to begin at page one. · 3 minute read
+Card 4: **Lectio Divina Steps: A Simple Way to Begin** · Read, reflect, respond, rest. Four steps, and what my first time was like. · 3 minute read
+Card 5: **How to Understand the Bible: Read Less, Slowly** · Read less, and stay with it longer. Notice three things. · 3 minute read
+Card 6: **How to Get Closer to God: Just to Be with Him** · The morning in Exodus 33 when all I was asking God for was just to be with Him. · 3 minute read
+Card 7: **How to Trust God When You Can’t See What’s Next** · I did not know what was ahead. All I knew was that I needed His presence. · 3 minute read
+
+[NOTE: Six more articles went live 2026-12-30 (Albert: "Publish all six"). Their words are not copied here; each has its own file in the vault folder `marketing/website/guides-article-drafts-2026-12-30/`, built by `publish_all.py` there.]
 
 ## First article (`dovespath/guidepost/how-to-read-the-bible/index.html`)
 

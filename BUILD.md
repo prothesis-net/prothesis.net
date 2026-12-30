@@ -286,4 +286,6 @@ Commit straight to `main`. If you can't, open a pull request and say so.
 
 **The shortcut.** `dovespath.app/guidepost` and `/guidepost/<article>` forward here through the Cloudflare Worker in the vault's `it/domains-dns/dovespath-app-forwarder/`.
 
+**Seven articles (2026-12-30).** Six more went live on Albert's word (*"Publish all six"*), after he read each one and changed them that afternoon: `how-to-hear-gods-voice`, `where-to-start-reading-the-bible`, `lectio-divina-steps`, `how-to-understand-the-bible`, `how-to-get-closer-to-god`, `how-to-trust-god`. All seven pages and the index are written by `publish_all.py` in the vault folder `marketing/website/guides-article-drafts-2026-12-30/` (it drives `preview/serve.py` unchanged; each article's words are its own `.md` there; the record of his changes is that folder's `README.md`). The first article got its five "More on this" links back. Order on the index, ruled that day: Read the Bible, Hear God’s Voice, Where to Start, Lectio Divina Steps, Understand the Bible, Closer to God, Trust God. Each page has its own search description (they say God).
+
 **A new article:** add its folder under `dovespath/guidepost/`, a card on the index, a line in `sitemap.xml`, and check it at phone width and at 820px and wider.
