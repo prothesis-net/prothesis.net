@@ -83,14 +83,102 @@
   .garc.naming .garc-tag { opacity: 1; transform: translate(0, -50%); }
 }
 </style>
+<style>
+body.g-landing { background: linear-gradient(#f3dcae 0%, #f6e7c4 30%, #f4ead2 58%, #f3f3ed 100%) fixed; }
+.g-landing .band { background: transparent; overflow: visible; padding-bottom: 28px; }
+.g-landing .g-scene { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; opacity: .5; pointer-events: none; z-index: 0; }
+.g-landing .band .inner, .g-landing main.page, .g-landing footer { position: relative; z-index: 1; }
+.g-landing main.page { padding-top: 12px; background: transparent; flex: 1 0 auto; width: 100%; box-sizing: border-box; }
+body.g-landing { min-height: 100vh; display: flex; flex-direction: column; }
+.g-landing footer { background: rgba(243,243,237,.8); }
+.g-landing .g-index .g-sub { color: var(--navy); opacity: .8; }
+.g-landing .g-card { background: rgba(251,247,234,.74); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); margin-top: 18px; }
+</style>
 </head>
-<body class="guide">
+<body class="guide g-landing">
 <header class="band">
-  <div class="g-sun" aria-hidden="true"></div>
-  <svg class="g-waves" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d="M0 70 C 260 20, 520 120, 800 80 S 1340 30, 1600 90" />
-    <path d="M0 130 C 300 90, 560 170, 860 130 S 1360 90, 1600 150" />
-    <path d="M0 178 C 320 150, 640 200, 900 172 S 1380 150, 1600 184" />
+  <svg class="g-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="cs-sun" cx="610" cy="600" r="330" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#fff6ea"/><stop offset=".1" stop-color="#fbd9b4"/><stop offset=".3" stop-color="#f6ae8a" stop-opacity=".55"/><stop offset=".62" stop-color="#ee8a70" stop-opacity=".14"/><stop offset="1" stop-color="#ee8a70" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="cs-ground" x1="0" y1="600" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#e3d5a9"/><stop offset=".5" stop-color="#ebe2c6"/><stop offset="1" stop-color="#f3f3ed"/>
+      </linearGradient>
+      <linearGradient id="cs-road" x1="0" y1="600" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#fbf3dc"/><stop offset="1" stop-color="#f7f4ea"/>
+      </linearGradient>
+      <linearGradient id="cs-post" x1="776" y1="0" x2="826" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#efe6d4"/><stop offset=".34" stop-color="#dccfb6"/><stop offset=".36" stop-color="#c3b499"/><stop offset="1" stop-color="#ad9d83"/>
+      </linearGradient>
+      <linearGradient id="cs-arm" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f3ebdb"/><stop offset=".16" stop-color="#decfb5"/><stop offset="1" stop-color="#bcab90"/>
+      </linearGradient>
+      <linearGradient id="cs-fade" x1="0" y1="770" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f3f3ed" stop-opacity="0"/><stop offset="1" stop-color="#f3f3ed"/>
+      </linearGradient>
+    </defs>
+    <circle cx="610" cy="600" r="330" fill="url(#cs-sun)"/>
+    <circle cx="610" cy="600" r="34" fill="#fff8ee"/>
+    <path d="M0 596 C 180 548, 380 556, 560 588 S 900 540, 1120 566 S 1440 548, 1600 574 L1600 640 L0 640Z" fill="#d9c58f" opacity=".55"/>
+    <path d="M0 612 C 240 580, 460 600, 700 606 S 1180 578, 1600 604 L1600 660 L0 660Z" fill="#cdb983" opacity=".7"/>
+    <rect x="0" y="606" width="1600" height="294" fill="url(#cs-ground)"/>
+    <!-- the road toward the sunrise, and the road that crosses it -->
+    <path d="M598 606 L622 606 C 650 690, 720 800, 820 900 L 250 900 C 430 800, 560 690, 598 606Z" fill="url(#cs-road)"/>
+    <path d="M0 716 C 300 700, 560 708, 800 722 S 1320 742, 1600 720 L1600 772 C 1300 800, 1040 784, 800 768 S 300 748, 0 770Z" fill="url(#cs-road)"/>
+    <g fill="none" stroke="#bfac94" stroke-width="1.4" stroke-opacity=".7">
+      <path d="M598 606 C 578 650, 548 688, 500 708"/><path d="M622 606 C 640 656, 668 694, 706 716"/>
+      <path d="M0 716 C 180 706, 350 702, 500 708"/><path d="M706 716 C 1000 738, 1320 742, 1600 720"/>
+      <path d="M0 770 C 150 760, 300 752, 420 752"/><path d="M736 764 C 1040 786, 1300 800, 1600 772"/>
+      <path d="M420 752 C 370 800, 310 850, 250 900"/><path d="M736 764 C 760 810, 790 860, 820 900"/>
+    </g>
+    <!-- grass -->
+    <g fill="none" stroke="#6b7449" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".55">
+      <path d="M700 806 q-4 -16 -10 -22 M704 806 q0 -18 2 -26 M708 806 q6 -14 12 -18"/>
+      <path d="M900 812 q-4 -14 -10 -20 M904 812 q1 -18 4 -24 M908 812 q6 -12 12 -16"/>
+      <path d="M1180 700 q-3 -12 -8 -16 M1184 700 q1 -14 3 -20 M1188 700 q5 -10 10 -13"/>
+      <path d="M330 690 q-3 -12 -8 -16 M334 690 q1 -14 3 -20 M338 690 q5 -10 10 -13"/>
+      <path d="M1010 850 q-4 -16 -10 -22 M1014 850 q0 -18 2 -26 M1018 850 q6 -14 12 -18"/>
+    </g>
+    <!-- the long morning shadow -->
+    <path d="M790 806 L 1130 866 L 1150 852 L 826 800Z" fill="#101b23" opacity=".10"/>
+    <!-- the post -->
+    <g transform="rotate(1.2 802 808)">
+      <path d="M780 808 L784 316 L802 296 L820 316 L826 808Z" fill="url(#cs-post)"/>
+      <path d="M784 316 L802 296 L820 316 L802 328Z" fill="#d2c3a8"/>
+      <g fill="none" stroke="#8a7a64" stroke-width="1.3" stroke-opacity=".6" stroke-linecap="round">
+        <path d="M790 350 C 792 420, 788 470, 791 540"/><path d="M812 600 C 810 660, 814 720, 811 796"/><path d="M800 560 C 802 610, 798 650, 800 700"/><path d="M816 340 C 818 380, 815 400, 817 430"/>
+      </g>
+      <!-- arm: to the left, toward the sunrise -->
+      <g transform="rotate(-2 800 384)">
+        <path d="M585 384 L620 360 L836 360 L836 408 L620 408Z" fill="url(#cs-arm)"/>
+        <path d="M640 376 H 800 M660 392 H 790" stroke="#8a7a64" stroke-opacity=".35" stroke-width="1.2" fill="none"/>
+        <circle cx="796" cy="372" r="3.2" fill="#8a7a64"/><circle cx="812" cy="396" r="3.2" fill="#8a7a64"/>
+      </g>
+      <!-- arm: to the right -->
+      <g transform="rotate(3 800 458)">
+        <path d="M1015 458 L982 436 L770 436 L770 480 L982 480Z" fill="url(#cs-arm)"/>
+        <path d="M800 452 H 960 M815 466 H 940" stroke="#8a7a64" stroke-opacity=".35" stroke-width="1.2" fill="none"/>
+        <circle cx="794" cy="446" r="3.2" fill="#8a7a64"/><circle cx="810" cy="470" r="3.2" fill="#8a7a64"/>
+      </g>
+      <!-- arm: short, to the left, worn -->
+      <g transform="rotate(-5 800 536)">
+        <path d="M632 536 L660 517 L830 517 L830 555 L690 555 L676 548 L660 555Z" fill="url(#cs-arm)"/>
+        <path d="M680 532 H 800" stroke="#8a7a64" stroke-opacity=".35" stroke-width="1.2" fill="none"/>
+        <circle cx="798" cy="527" r="3" fill="#8a7a64"/><circle cx="812" cy="546" r="3" fill="#8a7a64"/>
+      </g>
+    </g>
+    <!-- the stones at its foot -->
+    <g>
+      <path d="M736 812 C 738 790, 762 780, 786 786 C 800 790, 804 806, 800 816Z" fill="#a8977f"/>
+      <path d="M796 818 C 796 794, 822 784, 846 790 C 866 796, 872 810, 868 820Z" fill="#8d7d68"/>
+      <path d="M764 820 C 766 804, 786 798, 808 802 C 824 806, 828 816, 826 824Z" fill="#bfac94"/>
+      <path d="M842 824 C 844 812, 858 808, 872 811 C 884 814, 888 820, 886 826Z" fill="#a8977f"/>
+      <path d="M720 824 C 722 814, 734 810, 748 812 C 758 815, 762 820, 760 826Z" fill="#8d7d68"/>
+      <path d="M740 800 C 752 790, 770 786, 784 788" fill="none" stroke="#e9dfc8" stroke-width="1.4" stroke-opacity=".8"/>
+      <path d="M770 808 C 782 802, 796 800, 808 803" fill="none" stroke="#f1e9d4" stroke-width="1.4" stroke-opacity=".8"/>
+    </g>
+    <rect x="0" y="770" width="1600" height="130" fill="url(#cs-fade)"/>
   </svg>
   <div class="inner">
     <a class="g-mark" href="/dovespath/"><img class="i" src="/assets/img/app/dovespath-icon.png" alt=""><img class="w" src="/assets/img/app/doves-path-wordmark.svg" alt="Dove’s Path"></a>
