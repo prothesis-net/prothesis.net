@@ -312,6 +312,10 @@ html:not(.js) .card .flow img { display: block; width: 100%; height: auto; borde
 }
 .join-phone input:checked { border-color: var(--gold); background: radial-gradient(circle, var(--gold) 0 6px, transparent 7px); }
 .join-phone input:focus-visible { outline: 3px solid var(--linen); outline-offset: 4px; }
+/* Shown only while Android is chosen (Albert, 2026-12-31): the Play invite works only for the phone's own Google account.
+   Reads as the email box's question, like the questions above it. */
+.join-android { display: none; margin: 0 0 12px; text-align: center; font-size: 18px; line-height: 1.45; color: var(--linen); }
+.join:has(input[value="android"]:checked) .join-android { display: block; }
 .join-country { margin: 0 0 22px; text-align: center; }   /* country, so we know where to open the beta next (Albert, 2026-12-09) */
 .join-country label { display: block; margin-bottom: 12px; font-size: 18px; line-height: 1.45; color: var(--linen); }
 .join-select {
