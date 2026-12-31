@@ -119,6 +119,8 @@ Sign up for the beta
 
 [NOTE: Same day, replaced by a required phone choice above the email field (Albert: two round "places where you can click … iOS with the notice that it's coming with the beta, and then Android, it's the notice that it will be coming later", "Required, yes iPhone & android"). The two choices carry the iPhone-only and Android-later message, so "iPhone" left the ask line and the iPhone sentence left the small print. Legend "Which phone do you use?"; choices "iPhone — join the beta" / "Android — coming later" (Claude's draft, waiting for his approval). Without a choice the browser asks for one; the Worker also refuses it ("Please choose iPhone or Android."). The Worker stores the choice; after confirming, Android sign-ups read "Thank you. You’re on the list. We’ll write when our first app comes to Android." Privacy "What we collect", "Why" and "Where it is kept" changed to match.]
 
+[NOTE: 2026-12-31 (live, site 304fb9f): when Android is chosen, a line above the email box asks "What is the email for Google Play on your phone?" The Play invite works only for the phone's own Google account. Albert: "Okay, that's fine. Push it live."]
+
 [NOTE: One line of small print under the button. "Privacy" links to `/privacy`.]
 
 Painting: Yudianto Prabowo
