@@ -235,6 +235,8 @@ Only `opacity` and `transform` animate. Nothing else moves except the glint. Und
 
 **Pictures and clips retaken (2026-12-30, site 0f42054).** Every app picture and clip in use on `/dovespath` comes from Build 2 of the app, under the same file names. The morning and evening stills are now 780 x 1696 (were 780 x 1688; nine `height` attributes changed). Clip lengths (`data-len` and the JSON-LD `duration`): Morning 13, Day 7, Bible 19, Evening 13 seconds. The Home pictures' fixed date is now *Tuesday, December 29* (night) and *Wednesday, December 30* (the other three). The untracked `_preview/hero/next.html` and `ship.py` carry the same edits.
 
+**The line under the headline (2026-12-31, site 9c4920b).** `.hb-tl` on `/dovespath` now reads *A Bible app for learning to hear God’s voice*; it was *Carry the Word into the day*, which is no longer on the page. Same place and style: above the crest of the arc on desktop, directly under *Hear Jesus in His Word.* on a phone (one line at 375 wide). Albert by voice, 31 December: *"Push this live with a Bible app for learning to hear God's voice"*, and after a 16-reader panel (AI readers) chose it over two other wordings, *"Okay. Then proceed with it."* The page title is unchanged. The untracked `_preview/hero/next.html` carries the same words.
+
 ## Design principles
 
 1. **One idea per screen.** Each chapter fills the screen and says one thing; the biggest, boldest line in it is the point.
